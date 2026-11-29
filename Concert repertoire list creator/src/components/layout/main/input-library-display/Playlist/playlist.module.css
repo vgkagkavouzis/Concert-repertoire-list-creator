@@ -17,8 +17,8 @@
     background-color: var(--background-color-main-white);
     padding: 1.3rem 1rem 1rem 1rem;
     border-radius: var(--border-radius-larger-sections);
-    margin-bottom: 1rem;
-
+    margin: 1rem;
+    box-shadow: var(--box-shadow);
 }
 
 .table-and-button-container {

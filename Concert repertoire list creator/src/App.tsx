@@ -1,15 +1,16 @@
-import './App.css'
-import { Header } from './components/header/header'
-import { InputLibraryDisplay } from './components/input-library-display/InputLibraryDisplay'
-import { SongLibrary } from './components/input-library-display/song library/SongLibrary'
+import { SideNav } from './components/layout/sideNav/sideNav'
+import { InputLibraryDisplay } from './components/layout/main/input-library-display/InputLibraryDisplay'
+import Styles from './App.module.css'
 
 function App() {
 
   return (
-    <>
-      <Header/>
-      <InputLibraryDisplay/>
-    </>
+    <div className={Styles['container']}>
+      <SideNav/>
+      <div>
+        <InputLibraryDisplay/>
+      </div>
+    </div>
   )
 }
 

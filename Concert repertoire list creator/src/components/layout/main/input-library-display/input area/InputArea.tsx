@@ -1,5 +1,5 @@
 import { useState, type SubmitEvent } from "react";
-import { type InputIdentifier, type InputProps, type FormValues } from "../../../types/types";
+import { type InputIdentifier, type InputProps, type FormValues } from "../../../../../types/types";
 import Styles from './inputArea.module.css'
 const emptyForm = {title: '', keySignature: ''};
 

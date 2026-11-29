@@ -17,7 +17,8 @@
     background-color: var(--background-color-main-white);
     padding: 1.3rem 1rem 1rem 1rem;
     border-radius: var(--border-radius-larger-sections);
-    margin: 1rem 0 1rem 1rem;
+    margin: 1rem 0 ;
+    box-shadow: var(--box-shadow);
 }
 
 .table-and-button-container {
@@ -46,6 +47,10 @@
         background-color: var(--background-color-main-white);
         border: none;
         border-radius: var(--border-radius-main);
+
+        &:focus-visible {
+            outline:var(--accessibility-dark-outline);
+        }
     }
     & img {
         padding-top: .1rem;
@@ -86,6 +91,7 @@ table thead tr:first-child td:first-child {
 
 table thead tr:first-child td:last-child {
   border-top-right-radius: var(--border-radius-larger-sections);
+  max-width: 3rem;
 }
 
 td {
