@@ -9,6 +9,7 @@ export type InputProps = {
     changeFunction: (e: ChangeEvent<HTMLInputElement>) => void;
     required?: boolean;
     type?: string;
+    message: MessageData;
 }
 
 export type FormValues = {
@@ -24,3 +25,5 @@ export type ListFormat = {
 }
 
 export type Song = FormValues;
+
+export type MessageData = {text: string, specialClass: string};
