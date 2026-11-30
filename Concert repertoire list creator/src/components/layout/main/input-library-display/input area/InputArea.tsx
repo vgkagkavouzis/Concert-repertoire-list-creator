@@ -1,12 +1,14 @@
 import { useState, type SubmitEvent } from "react";
 import { type InputIdentifier, type InputProps, type FormValues, type MessageData } from "../../../../../types/types";
 import Styles from './inputArea.module.css'
+import parentStyles from '../InputLibraryDisplay.module.css'
 
 const emptyForm = {title: '', keySignature: ''};
+
 export const InputMessagesToUser = {
-    inputIsempty: {text: 'You must write something', specialClass: 'error'}
+    inputIsempty: {text: 'Input something', specialClass: 'error'},
+    emptyMessage: {text: '', specialClass: ''}
 } satisfies Record<string, MessageData>;
-const emptyMessageToDisplay: MessageData = {text: '', specialClass: ''}
 
 export function Input ({id, labelText, changeFunction, value, type = 'text', message, ...props}: InputProps) {
 
@@ -25,19 +27,20 @@ export function Input ({id, labelText, changeFunction, value, type = 'text', mes
 }
 
 export function InputMessageArea ({msg}: {msg: MessageData}) {
-    if (msg !== emptyMessageToDisplay) {
-        return  <div className={Styles['message']}>
-                    <p className={msg.specialClass} >{msg.text}</p>
-                </div>
-    } else { 
-        return '';
-    }
+    if (msg.text === '') {
+        return  null;
+    } 
+    return (
+        <div className={Styles['message']}>
+            <p className={Styles[msg.specialClass]}>{msg.text}</p>
+        </div>
+    );
 }
 
 export function InputArea ({onAddSong}: {onAddSong: (song: FormValues) => void}) {
 
 const [mainInput, setMainInput] = useState<FormValues>(emptyForm);
-const [message, setMessage] = useState<{title: MessageData, keySignature: MessageData}>({title: emptyMessageToDisplay, keySignature: emptyMessageToDisplay})
+const [message, setMessage] = useState<{title: MessageData, keySignature: MessageData}>({title: InputMessagesToUser.emptyMessage, keySignature: InputMessagesToUser.emptyMessage})
     function handleChange (inputIdentifier: InputIdentifier, newValue: string) {
         setMainInput (prev => {
             return {
@@ -47,22 +50,29 @@ const [message, setMessage] = useState<{title: MessageData, keySignature: Messag
         })
     }
 
+    function isOkForInput (input: FormValues): boolean {
+        let isOk = true;
+        (Object.keys(input) as InputIdentifier[]).forEach(prop => {
+            if (input[prop].trim() === '') {
+                setMessage(prev => ({
+                    ...prev, [prop]: InputMessagesToUser.inputIsempty
+                }))
+                isOk = false;
+            } else {
+                setMessage(prev => ({
+                    ...prev, [prop]: InputMessagesToUser.emptyMessage
+                })
+                )
+            }
+        })
+        return isOk;
+
+    }
+
     function handleFormSubmit(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
-        if (mainInput.title.trim() === '') {
-            setMessage(prev => {
-                return {
-                    ...prev, title: InputMessagesToUser.inputIsempty
-                }
-            }) 
-        }   else if (mainInput.keySignature.trim() === '') {
-            setMessage(prev => {
-                return {
-                    ...prev, keySignature: InputMessagesToUser.inputIsempty
-                }
-            })    
-        }
-        else {
+        const isOk = isOkForInput(mainInput);
+        if (isOk) {
             onAddSong(mainInput);
             setMainInput(emptyForm); 
         }
@@ -86,3 +96,5 @@ const [message, setMessage] = useState<{title: MessageData, keySignature: Messag
         </div>
     )
 }
+
+

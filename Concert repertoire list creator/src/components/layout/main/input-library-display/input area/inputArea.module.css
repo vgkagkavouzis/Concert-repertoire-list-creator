@@ -5,7 +5,7 @@
     display: flex;
     justify-content: center;
     flex-direction: column;
-    height: 12em;
+    height: 14em;
     width: var(--left-column-width);
     background-color: var(--background-color-main-white);
     padding: 2rem 1rem 1rem 1rem;
@@ -64,8 +64,19 @@
 }
 
 .message {
-    & li {
-        list-style: none;
+    position: absolute;
+    /* background-color: bisque; */
+    top: 2.5rem;
+    left: .5rem;
+
+    & p {
+        font-weight: 300;
+        font-size: .5rem;
+
+        &.error {
+            color: red;
+        }
     }
+
 }
 
