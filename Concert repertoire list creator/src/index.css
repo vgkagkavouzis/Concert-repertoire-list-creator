@@ -27,6 +27,9 @@
     --accessibility-dark-outline: 2px solid var(--focus-color);
     --accessibility-light-outline: 2px solid var(--focus-color-light);
 
+    /* Error */
+    --main-error-color: red;
+    --main-error-outline: 2px solid var(--main-error-color);
   }
 
 * {

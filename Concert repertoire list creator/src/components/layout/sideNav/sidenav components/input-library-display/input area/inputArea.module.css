@@ -57,6 +57,14 @@
         top: 0;
         left: 0;
 
+        &.error {
+            outline: var(--main-error-outline);
+
+            &:focus-visible {
+            outline: var(--main-error-outline)
+            };
+        }
+
         &:focus-visible {
             outline:var(--accessibility-dark-outline);
         }
@@ -74,7 +82,9 @@
         font-size: .5rem;
 
         &.error {
-            color: red;
+            color: var(--main-error-color);
+
+
         }
     }
 

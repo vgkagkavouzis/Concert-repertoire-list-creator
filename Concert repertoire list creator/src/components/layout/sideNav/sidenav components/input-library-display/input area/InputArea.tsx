@@ -1,7 +1,6 @@
 import { useState, type SubmitEvent } from "react";
-import { type InputIdentifier, type InputProps, type FormValues, type MessageData } from "../../../../../types/types";
+import { type InputIdentifier, type InputProps, type FormValues, type MessageData} from "../../../../../../types/types";
 import Styles from './inputArea.module.css'
-import parentStyles from '../InputLibraryDisplay.module.css'
 
 const emptyForm = {title: '', keySignature: ''};
 
@@ -11,7 +10,6 @@ export const InputMessagesToUser = {
 } satisfies Record<string, MessageData>;
 
 export function Input ({id, labelText, changeFunction, value, type = 'text', message, ...props}: InputProps) {
-
     return(
         <div className={Styles['parent-label-input-container']}>
             <label htmlFor={id}>{labelText}</label>
@@ -19,6 +17,7 @@ export function Input ({id, labelText, changeFunction, value, type = 'text', mes
                    value={value} 
                    type={type} 
                    onChange={changeFunction} 
+                   className={Styles[message.specialClass]}
                    {...props}/>
             <InputMessageArea msg={message}/>
         </div>
@@ -41,7 +40,12 @@ export function InputArea ({onAddSong}: {onAddSong: (song: FormValues) => void})
 
 const [mainInput, setMainInput] = useState<FormValues>(emptyForm);
 const [message, setMessage] = useState<{title: MessageData, keySignature: MessageData}>({title: InputMessagesToUser.emptyMessage, keySignature: InputMessagesToUser.emptyMessage})
+    
     function handleChange (inputIdentifier: InputIdentifier, newValue: string) {
+        
+        if (newValue.trim() !== '') {
+            setMessage(prev=>  {return {...prev, [inputIdentifier]: InputMessagesToUser.emptyMessage}})
+        } 
         setMainInput (prev => {
             return {
                 ...prev,
@@ -66,7 +70,6 @@ const [message, setMessage] = useState<{title: MessageData, keySignature: Messag
             }
         })
         return isOk;
-
     }
 
     function handleFormSubmit(e: SubmitEvent<HTMLFormElement>) {

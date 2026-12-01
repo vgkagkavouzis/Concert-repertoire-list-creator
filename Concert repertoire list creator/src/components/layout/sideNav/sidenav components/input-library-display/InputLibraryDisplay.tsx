@@ -1,7 +1,7 @@
 import { useState} from "react"
 import { InputArea } from "./input area/InputArea"
 import { SongLibrary } from "./song library/SongLibrary"
-import { type FormValues, type ListFormat } from "../../../../types/types"
+import { type FormValues, type ListFormat } from "../../../../../types/types"
 import { Playlist } from "./Playlist/Playlist"
 import { v4 as uuidv4 } from 'uuid';
 import Styles from './InputLibraryDisplay.module.css'
