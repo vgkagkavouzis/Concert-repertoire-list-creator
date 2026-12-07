@@ -1,27 +1,38 @@
-# Band Manager: Concert Repertoire Planner
+# Band Manager
 
-A React + TypeScript app that helps musicians manage the pieces they can play and build concert programs from them.
+A React + TypeScript app for bands: keep a library of the songs you play, build playlists from it, and use those playlists for concerts and rehearsals.
 
-> **Status:** work in progress. Phase 1 (MVP) is being built.
+> **Status:** work in progress. The song library and a single playlist work. Next step: moving the app's state to `useReducer` + `useContext`.
 
-https://www.dropbox.com/scl/fi/n6qrq6j2qwkep2inn819k/MVP-screenshot.png?rlkey=nj11wb7c83wmhisowlusvqszu&dl=0
-
+<!-- TODO: add a screenshot to the repo (e.g. docs/screenshot.png) and uncomment the line below -->
+<!-- ![Band Manager screenshot](docs/screenshot.png) -->
 
 ---
 
 ## The problem
 
-Musicians often keep their repertoire in notes apps or spreadsheets and put concert programs together by hand: copying titles, checking keys, rearranging the order and adding up the running time themselves.
+Bands often keep their repertoire in notes apps, chats or spreadsheets. Setlists for gigs and rehearsals get rebuilt by hand every time, and nobody is sure which version is the latest.
 
-## The goal
+## How it works
 
-One place to:
+Everything starts from the song library and flows down:
 
-1. **Keep a library** of every piece you or your band can play (title, key, and later composer, duration, style and practice status).
-2. **Build concert programs** by picking pieces from the library, putting them in order and seeing the total length at a glance.
-3. Later, **share programs and coordinate the band**: rehearsals, notes and multiple concerts.
+```
+Library ──► Playlists ──► Concerts
+                     └──► Rehearsals
+                               │
+              Calendar ◄───────┘ (and concerts)
+```
 
-**Target user:** a solo musician or a small ensemble planning gigs.
+| Section | What you do there |
+| --- | --- |
+| **Library** | Add the songs your band plays (title and key). |
+| **Playlists** | Build a playlist by picking songs from the library. When it's finished, save it and send it to a concert or a rehearsal. |
+| **Concerts** | A playlist plus concert info: date, venue and band. |
+| **Rehearsals** | A playlist plus rehearsal info: band, place and purpose (preparing a concert, or growing the repertoire). |
+| **Calendar** | Shows concerts and rehearsals by date. Later, with multiple users, it becomes a meetup scheduler, possibly linked to Google Calendar. |
+
+**Target user:** a small band or ensemble, and any of its members who plan gigs and rehearsals.
 
 ---
 
@@ -29,28 +40,29 @@ One place to:
 
 | Feature | Status |
 | --- | --- |
-| Add a song (title + key signature) through a controlled form | ✅ |
-| Check the form: empty or whitespace-only fields show an inline error message | ✅ |
-| Song Library table listing all added songs | ✅ |
-| Delete a song from the library | ✅ |
-| Add a song from the library to the playlist (program) | ✅ |
-| Remove a song from the playlist | ✅ |
-| "No songs added yet" message when a list is empty | ✅ |
+| Add a song (title + key) through a controlled form | ✅ |
+| Inline error message for empty or whitespace-only fields | ✅ |
+| Song Library table, with delete | ✅ |
+| Add a song from the library to the playlist, remove it again | ✅ |
+| "No songs added yet" message for empty lists | ✅ |
 | Unique ids for every entry (`uuid`) | ✅ |
-| Sidebar navigation layout (Library, Playlists, Calendar, Notes, Account) | ✅ visual only |
-| Base styling with CSS Modules and CSS custom properties (design tokens) | ✅ |
-| Reorder songs in the playlist (↑ / ↓) | ⏳ next |
-| Total program duration / stats | ⏳ next |
+| Sidebar that switches between sections | ✅ (only Library is built; the others show "Under construction") |
+| Base styling with CSS Modules and CSS custom properties | ✅ |
+| Song state that survives switching sections | ⏳ next (`useReducer` + `useContext`) |
+| Several saved playlists | ⏳ planned |
 
-### What this project practises
+---
 
-- **Controlled inputs**: a single form-state object updated through a `handleChange(field, value)` function with computed keys and functional updates.
-- **Lifting state up**: the library and playlist state live in a shared parent (`InputLibraryDisplay`) and are passed down as props and callbacks.
-- **Immutable updates**: spread for adding, `filter` for removing.
+## What this project practises
+
+- **Controlled inputs:** one form-state object updated by `handleChange(field, value)`, using computed keys and functional updates.
+- **Lifting state up:** library and playlist state live in a parent component and reach the tables through props and callbacks.
+- **Immutable updates:** spread to add, `filter` to remove.
 - **Conditional rendering** for empty states and validation messages.
-- **Rendering lists** with `map` and stable `key`s.
-- **TypeScript**: shared types (`FormValues`, `ListFormat`, `MessageData`, …) in `src/types`, `satisfies` for typed constant maps, typed event handlers.
+- **Rendering lists** with `map` and `key`s.
+- **TypeScript:** shared types in `src/types`, `satisfies` for typed constant maps, typed event handlers.
 - **CSS Modules** with native CSS nesting and accessible `:focus-visible` outlines.
+- *Coming next:* **`useReducer` + `useContext`** for app-wide state.
 
 ---
 
@@ -63,22 +75,20 @@ One place to:
 - [uuid](https://www.npmjs.com/package/uuid)
 - ESLint
 
-No backend yet: all data lives in React state and resets when the page reloads.
+No backend yet: all data lives in React state.
 
 ---
 
 ## Getting started
 
 ```bash
-cd "Concert repertoire list creator"
 npm install
 npm run dev
 ```
 
-Other scripts:
-
 | Command | What it does |
 | --- | --- |
+| `npm run dev` | Start the dev server |
 | `npm run build` | Type-check and build for production into `dist/` |
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Run ESLint |
@@ -88,57 +98,61 @@ Other scripts:
 ## Project structure
 
 ```
-Concert repertoire list creator/
-├── public/images/            # SVG icons (add, delete, done, logo)
+├── public/images/                 # SVG icons (add, delete, done, logo)
 └── src/
-    ├── App.tsx               # Page layout: sidebar + main area
-    ├── types/types.tsx       # Shared TypeScript types
-    ├── styles/               # Global form styles
+    ├── main.tsx                   # Entry point
+    ├── App.tsx                    # Layout: sidebar + active section
+    ├── types/
+    │   ├── types.tsx              # Shared TypeScript types
+    │   └── const variables.tsx    # Sidebar sections → what each one shows
+    ├── store/                     # (empty) future reducer + context
     └── components/layout/
-        ├── sideNav/          # Sidebar with logo and navigation
-        └── main/input-library-display/
-            ├── InputLibraryDisplay.tsx   # Owns library + playlist state
-            ├── input area/               # Add-song form with input checks
-            ├── song library/             # Library table (add to playlist, delete)
-            └── Playlist/                 # Playlist table (remove)
+        ├── main/createPlaylist.tsx    # Placeholder, not used yet
+        └── sideNav/
+            ├── sideNav.tsx            # Sidebar with logo and section buttons
+            └── sidenav components/input-library-display/
+                ├── InputLibraryDisplay.tsx   # Library section; owns library + playlist state
+                ├── input area/               # Add-song form with validation
+                ├── song library/             # Library table (add to playlist, delete)
+                └── Playlist/                 # Playlist table (remove)
 ```
 
 ---
 
 ## Roadmap
 
-Each phase gets finished, committed and deployed before the next one starts.
+Each phase is finished and committed before the next one starts.
 
-### Phase 1: MVP (`useState` only) 🔧 *in progress*
-- [x] Add and delete pieces in the library
-- [x] Add pieces to the program and remove them
-- [ ] Reorder pieces in the program
-- [ ] Program stats (total duration once a `minutes` field exists)
-- [ ] Program stores piece ids instead of copies
-- [ ] Screenshot + deploy
+### Phase 1: MVP with `useState` ✅ mostly done
+- [x] Add and delete songs in the library
+- [x] Add songs to a playlist and remove them
+- [x] Sidebar that switches sections
 
-### Phase 2: Full single-user app
-- Several concerts / playlists
-- Piece status (ready / needs practice)
-- Search, filter and sort
-- Saving to `localStorage`
-- Printable program view
-- Routing between the sidebar sections
-- Deploy to Vercel or Netlify
+### Phase 2: State refactor 🔧 *next*
+- [ ] Move library and playlist state into `useReducer`
+- [ ] Share it through `useContext`, so it survives switching sections
+- [ ] Reference songs by id (delete by id, playlist points to library songs)
 
-### Phase 3: Real product
-- Backend with Supabase (Postgres, Auth, row-level security)
-- Share a program by link
-- Ensembles with multiple members
-- Rehearsal scheduling (Calendar section)
+### Phase 3: Playlists, concerts and rehearsals
+- [ ] Several named playlists, saved and editable
+- [ ] Reorder songs in a playlist
+- [ ] Concerts: playlist + date, venue, band
+- [ ] Rehearsals: playlist + band, place, purpose
+- [ ] Save data in `localStorage`
+- [ ] Deploy (Vercel or Netlify)
+
+### Phase 4: Calendar and multiple users
+- [ ] Calendar view of concerts and rehearsals
+- [ ] Backend and user accounts
+- [ ] Bands with multiple members
+- [ ] Meetup scheduler, possibly with Google Calendar
 
 ---
 
 ## Known limitations
 
-- Data is not saved yet; refreshing the page clears everything.
+- **Switching sections clears all songs.** The state lives inside the Library section, which unmounts when you leave it. This is fixed in Phase 2.
+- Data isn't saved, so refreshing the page clears everything.
 - Delete matches songs by title + key instead of by id.
-- Adding a song to the playlist creates a copy rather than a reference to the library entry.
-- The sidebar navigation is visual only; there's no routing yet.
-
-These are planned fixes on the roadmap above.
+- Adding a song to the playlist creates a copy, not a reference to the library entry.
+- Only one playlist exists so far.
