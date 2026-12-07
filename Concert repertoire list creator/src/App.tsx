@@ -16,9 +16,9 @@ function App() {
   return (
     <div className={Styles['container']}>
       <SideNav clickFunction={sideNavCurrentDisplay}/>
-      <div>
+      <main>
         {Object.values(currentChoice)[0]}
-      </div>
+      </main>
     </div>
   )
 }

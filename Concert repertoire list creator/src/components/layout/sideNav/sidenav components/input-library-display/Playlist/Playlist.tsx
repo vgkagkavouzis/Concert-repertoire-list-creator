@@ -1,6 +1,6 @@
-import type { FormValues } from "../../../../../types/types";
-import Styles from './playlist.module.css'
-import type { ReactNode } from "react"
+import { type FormValues } from '../../../../../../types/types';
+import Styles from './playlist.module.css';
+import type { ReactNode } from "react";
 
 
 function List ({song, deleteFromPlaylist}: {song: FormValues, deleteFromPlaylist: (song: FormValues) => void}){

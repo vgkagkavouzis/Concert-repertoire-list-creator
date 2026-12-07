@@ -1,7 +1,42 @@
 .container {
-
+    /* position: relative; */
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
     gap: 1rem;
+}
+
+/* main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+} */
+
+.under-construction {
+    position: relative;
+    background-image: url(./assets/under-construction.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    width: 10rem;
+    height: 10rem;
+    top: 6rem;
+    left: 4rem;
+
+    & p {
+        position: absolute;
+        font-size: 1.8rem;
+        font-weight: 500;
+        top: 2.7rem;
+        left: 12rem;
+        width: 20rem;
+    }
+    & span {
+        position: absolute;
+        width: 19rem;
+        height: 19rem;
+        top: 5.7rem;
+        left: 13rem;
+        font-size: 1rem;
+    }
 }
