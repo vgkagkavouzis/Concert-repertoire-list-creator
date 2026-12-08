@@ -19,7 +19,6 @@ export type FormValues = {
 
 export type Song = {
     id: string;
-    songId?: string;
     title: string;
     keySignature: string;
 }

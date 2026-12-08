@@ -10,26 +10,29 @@ export function InputLibraryDisplay () {
     const [library, setLibrary] = useState<Song[]>([]);
     const libraryIsEmpty = library.length === 0 ? true : false;
 
-    const [playlist, setPlaylist] = useState<Song[]>([])
+    const [playlist, setPlaylist] = useState<string[]>([])
     const playlistIsEmpty = playlist.length === 0 ? true : false;
 
-    function addToList ({list, song}: {list: Song[], song: Song}) {
+    function addToList ({list, song}: {list: Song[] | string[], song: Song}) {
         if (list === library) {
-            const songId = crypto.randomUUID();
-            setLibrary(prev => [...prev, {...song, songId: songId}])
-        } else if (song && list === playlist) {
             const id = crypto.randomUUID();
-            setPlaylist(prev => [...prev, {...song, id: id}]);
+            setLibrary(prev => [...prev, {...song, id: id}])
+        } else if (song && list === playlist) {
+            setPlaylist(prev => [...prev, song.id]);
         }
     }
     
-    function deleteFromList ({list, song}: {list: Song[], song: Song}) {
-        const updatedList: Song[] = list.filter(item => item.id !== song.id)
-        if(list === library) {
-            setLibrary(updatedList);
-        } else if (list === playlist) {
-            setPlaylist(updatedList)
-        }
+    function deleteFromLibrary ({list, song}: {list: Song[], song: Song}) {
+        //TODO: Make a warning: 'This song is already in a playlist, delete it anyway?'
+        const updatedLibrary: Song[] = list.filter(item => item.id !== song.id)
+        setLibrary(updatedLibrary);
+        const updatedPlaylist = playlist.filter(songId => songId !== song.id)
+        setPlaylist(updatedPlaylist);
+    }
+
+    function removeFromPlaylist({list, id}: {list: string[], id: string}) {
+        const updatedList: string[] = list.filter(songId => songId !== id);
+        setPlaylist(updatedList);
     }
     
 
@@ -41,12 +44,14 @@ export function InputLibraryDisplay () {
                     library={library} 
                     libraryIsEmpty={libraryIsEmpty}
                     addToPlaylist={(song) => addToList({list: playlist, song: song})} 
-                    deleteFromLibrary={(song) => deleteFromList({list: library, song})}/>
+                    deleteFromLibrary={(song) => deleteFromLibrary({list: library, song})}/>
             </div>
             <Playlist 
                 list={playlist} 
                 playlistIsEmpty={playlistIsEmpty}
-                deleteFromPlaylist={(song) => deleteFromList({list: playlist, song})}/>
+                removeSong={(id) => removeFromPlaylist({list: playlist, id})}
+                lib={library}
+                />
         </div>
     )
 }

@@ -3,13 +3,19 @@ import Styles from './playlist.module.css';
 import type { ReactNode } from "react";
 
 
-function List ({song, deleteFromPlaylist}: {song: Song, deleteFromPlaylist: (song: Song) => void}){
+function List ({songId, removeSong, library}: {songId: string, removeSong: (song: string) => void, library: Song[]}){
+    const currentSong = library.find(song => song.id === songId);
+
+    if (!currentSong) {
+        return null;
+    }
+
     return(
         <tr>
-            <td>{song.title}</td>
-            <td>{song.keySignature}
+            <td>{currentSong.title}</td>
+            <td>{currentSong.keySignature}
                <div className={Styles['buttons-div']}>
-                    <button onClick={() => deleteFromPlaylist(song)}>
+                    <button onClick={() => removeSong(currentSong.id)}>
                         <img src="images/delete.svg" alt="delete button" />
                     </button>
                 </div>
@@ -18,10 +24,12 @@ function List ({song, deleteFromPlaylist}: {song: Song, deleteFromPlaylist: (son
     )
 }
 
-export function Playlist ({list, playlistIsEmpty, deleteFromPlaylist}: {
-    list: Song[], 
+export function Playlist ({list, playlistIsEmpty, removeSong, lib}: {
+    list: string[], 
     playlistIsEmpty: boolean,
-    deleteFromPlaylist: (song: Song) => void}) {
+    removeSong: (song: string) => void,
+    lib: Song[]}
+    ) {
 
         let mainTable: ReactNode;
         if(playlistIsEmpty) {
@@ -30,10 +38,12 @@ export function Playlist ({list, playlistIsEmpty, deleteFromPlaylist}: {
                         </tr>
         } else {
             mainTable = 
-                list.map(item=> <List 
-                                    key={item.id} 
-                                    song={item} 
-                                    deleteFromPlaylist={deleteFromPlaylist}/>)
+                list.map(songId=> <List 
+                                    key={songId} 
+                                    songId={songId} 
+                                    removeSong={removeSong}
+                                    library={lib}
+                />)
 
         }
 
