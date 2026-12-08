@@ -1,12 +1,18 @@
 import { useState, type SubmitEvent } from "react";
-import { type InputIdentifier, type InputProps, type FormValues, type MessageData} from "../../../../../../types/types";
-import Styles from './inputArea.module.css'
+import { type InputIdentifier, type InputProps, type FormValues, type MessageData, type Song,} from "../../../../../../types/types";
+import Styles from './inputArea.module.css';
 
-const emptyForm = {title: '', keySignature: ''};
+const emptyForm: FormValues = {title: '', keySignature: ''};
 
 export const InputMessagesToUser = {
-    inputIsempty: {text: 'Input something', specialClass: 'error'},
-    emptyMessage: {text: '', specialClass: ''}
+    inputIsempty: {
+        text: 'Input something', 
+        specialClass: 'error'
+    },
+    emptyMessage: {
+        text: '', 
+        specialClass: ''
+    }
 } satisfies Record<string, MessageData>;
 
 export function Input ({id, labelText, changeFunction, value, type = 'text', message, ...props}: InputProps) {
@@ -36,7 +42,7 @@ export function InputMessageArea ({msg}: {msg: MessageData}) {
     );
 }
 
-export function InputArea ({onAddSong}: {onAddSong: (song: FormValues) => void}) {
+export function InputArea ({onAddSong}: {onAddSong: (song: Song) => void}) {
 
 const [mainInput, setMainInput] = useState<FormValues>(emptyForm);
 const [message, setMessage] = useState<{title: MessageData, keySignature: MessageData}>({title: InputMessagesToUser.emptyMessage, keySignature: InputMessagesToUser.emptyMessage})
@@ -76,7 +82,9 @@ const [message, setMessage] = useState<{title: MessageData, keySignature: Messag
         e.preventDefault();
         const isOk = isOkForInput(mainInput);
         if (isOk) {
-            onAddSong(mainInput);
+            const id = crypto.randomUUID();
+            const readyForInput = {...mainInput, id: id}
+            onAddSong(readyForInput);
             setMainInput(emptyForm); 
         }
     }

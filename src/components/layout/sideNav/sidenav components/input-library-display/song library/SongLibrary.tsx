@@ -1,12 +1,12 @@
-import { type FormValues } from "../../../../../../types/types"
+import {type Song } from "../../../../../../types/types"
 import Styles from './songLibrary.module.css'
 import type { ReactNode } from "react"
 
 
 function LibraryRow ({song, addToPlaylist, deleteFromLibrary}: {
-    song: FormValues, 
-    addToPlaylist: (song: FormValues) => void, 
-    deleteFromLibrary: (song: FormValues) => void}) {
+    song: Song, 
+    addToPlaylist: (song: Song) => void, 
+    deleteFromLibrary: (song: Song) => void}) {
     
     return(
         <tr>
@@ -26,10 +26,10 @@ function LibraryRow ({song, addToPlaylist, deleteFromLibrary}: {
 }
 
 export function SongLibrary (props: {
-    library: FormValues[],
+    library: Song[],
     libraryIsEmpty: boolean, 
-    addToPlaylist: (song: FormValues) => void, 
-    deleteFromLibrary: (song: FormValues) => void}) {
+    addToPlaylist: (song: Song) => void, 
+    deleteFromLibrary: (song: Song) => void}) {
     
         let mainTable: ReactNode;
         

@@ -1,8 +1,6 @@
 import Styles from './sideNav.module.css'
 import Image from '/images/logo-03-bar-play.svg'
-import { type SideNavOptions } from '../../../types/types'
-import { sideNavOptions, underConstruction } from '../../../types/const variables'
-import { InputLibraryDisplay } from './sidenav components/input-library-display/InputLibraryDisplay'
+import { sideNavOptions} from '../../../types/const variables'
 
 
 
@@ -24,15 +22,6 @@ export function SideNav ({clickFunction}: {clickFunction(choice: string): void})
                         </li>
                     )
                 })
-                
-                // sideNavOptions.map(item => {
-                //     return {
-                //         <li key={}>
-                //             <button onClick={() => clickFunction(item)}><span>{item}</span></button> 
-                //         </li>
-                
-                // )
-            
             }
             </ul>
         </nav>

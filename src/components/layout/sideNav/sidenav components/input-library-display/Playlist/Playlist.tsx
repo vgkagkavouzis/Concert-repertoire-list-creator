@@ -1,9 +1,9 @@
-import { type FormValues } from '../../../../../../types/types';
+import {type Song } from '../../../../../../types/types';
 import Styles from './playlist.module.css';
 import type { ReactNode } from "react";
 
 
-function List ({song, deleteFromPlaylist}: {song: FormValues, deleteFromPlaylist: (song: FormValues) => void}){
+function List ({song, deleteFromPlaylist}: {song: Song, deleteFromPlaylist: (song: Song) => void}){
     return(
         <tr>
             <td>{song.title}</td>
@@ -19,9 +19,9 @@ function List ({song, deleteFromPlaylist}: {song: FormValues, deleteFromPlaylist
 }
 
 export function Playlist ({list, playlistIsEmpty, deleteFromPlaylist}: {
-    list: FormValues[], 
+    list: Song[], 
     playlistIsEmpty: boolean,
-    deleteFromPlaylist: (song: FormValues) => void}) {
+    deleteFromPlaylist: (song: Song) => void}) {
 
         let mainTable: ReactNode;
         if(playlistIsEmpty) {
@@ -31,7 +31,7 @@ export function Playlist ({list, playlistIsEmpty, deleteFromPlaylist}: {
         } else {
             mainTable = 
                 list.map(item=> <List 
-                                    key={item.title} 
+                                    key={item.id} 
                                     song={item} 
                                     deleteFromPlaylist={deleteFromPlaylist}/>)
 

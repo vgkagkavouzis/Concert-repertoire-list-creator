@@ -5,8 +5,7 @@ A React + TypeScript app for bands: keep a library of the songs you play, build 
 > **Status:** work in progress. The song library and a single playlist work. Next step: moving the app's state to `useReducer` + `useContext`.
 
 <!-- TODO: add a screenshot to the repo (e.g. docs/screenshot.png) and uncomment the line below -->
-<!-- ![Band Manager screenshot](docs/screenshot.png) -->
-
+https://www.dropbox.com/scl/fi/n6qrq6j2qwkep2inn819k/MVP-screenshot.png?rlkey=nj11wb7c83wmhisowlusvqszu&st=yc8iu0rb&dl=0
 ---
 
 ## The problem
