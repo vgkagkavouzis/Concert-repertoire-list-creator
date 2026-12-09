@@ -1,14 +1,12 @@
-import { useReducer} from "react"
 import { InputArea } from "./input area/InputArea"
 import { SongLibrary } from "./song library/SongLibrary"
 import { Playlist } from "./Playlist/Playlist"
 import Styles from './InputLibraryDisplay.module.css'
-import { songsInitialState, songsReducer } from "../../../../../store/songsReducer"
+import { useSongs } from "../../../../../store/songsContext"
 
 
 export function InputLibraryDisplay () {
-    //useReducer TODO: When adding save to local storage, add three arguments, where the 3rd is a function that gets the initial state ONLY once in the beggining.
-    const [state, dispatch] = useReducer(songsReducer, songsInitialState);
+    const {state, dispatch} = useSongs()
 
     return (
         <div className={Styles['container']}>

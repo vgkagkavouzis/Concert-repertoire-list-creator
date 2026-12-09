@@ -46,3 +46,8 @@ export type SongsAction =
     {type: 'addToPlaylist'; payload: Song} |
     {type: 'removeFromPlaylist'; payload: string} |
     {type: 'deleteFromLibrary'; payload: Song}
+
+export type SongContextValue = {
+    state: SongsState;
+    dispatch: React.ActionDispatch<[action: SongsAction]>;
+}

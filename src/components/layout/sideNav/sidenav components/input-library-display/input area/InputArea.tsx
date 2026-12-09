@@ -4,7 +4,7 @@ import Styles from './inputArea.module.css';
 
 const emptyForm: FormValues = {title: '', keySignature: ''};
 
-export const InputMessagesToUser = {
+const InputMessagesToUser = {
     inputIsempty: {
         text: 'Input something', 
         specialClass: 'error'
