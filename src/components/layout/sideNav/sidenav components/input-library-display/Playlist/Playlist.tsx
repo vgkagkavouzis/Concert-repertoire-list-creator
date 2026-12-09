@@ -24,15 +24,14 @@ function List ({songId, removeSong, library}: {songId: string, removeSong: (song
     )
 }
 
-export function Playlist ({list, playlistIsEmpty, removeSong, lib}: {
+export function Playlist ({list, removeSong, lib}: {
     list: string[], 
-    playlistIsEmpty: boolean,
     removeSong: (song: string) => void,
     lib: Song[]}
     ) {
 
         let mainTable: ReactNode;
-        if(playlistIsEmpty) {
+        if(list.length === 0) {
             mainTable = <tr> 
                             <td colSpan={2}>No songs added yet</td> 
                         </tr>

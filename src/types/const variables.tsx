@@ -11,6 +11,7 @@ export const underConstruction = <div className={Styles['under-construction']}>
 export const sideNavOptions: SideNavOptions = [
     {Library: <InputLibraryDisplay/>}, 
     {Playlists: underConstruction}, 
+    {Concerts: underConstruction},
     {Calendar: underConstruction}, 
     {Notes: underConstruction}, 
     {Account: underConstruction}]
