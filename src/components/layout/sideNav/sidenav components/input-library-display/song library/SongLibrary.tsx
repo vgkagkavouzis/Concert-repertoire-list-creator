@@ -3,18 +3,22 @@ import Styles from './songLibrary.module.css'
 import type { ReactNode } from "react"
 
 
-function LibraryRow ({song, addToPlaylist, deleteFromLibrary}: {
+function LibraryRow ({song, addToPlaylist, deleteFromLibrary, isIncludedInPlaylist}: {
     song: Song, 
     addToPlaylist: (song: Song) => void, 
-    deleteFromLibrary: (song: Song) => void}) {
+    deleteFromLibrary: (song: Song) => void, 
+    isIncludedInPlaylist: boolean
+}) {
     
     return(
         <tr>
             <td>{song.title}</td>
             <td>{song.keySignature}
                 <div className={Styles['buttons-div']}>
-                    <button onClick={() => addToPlaylist(song)}>
-                        <img src="images/add.svg" alt="add button" />
+                    <button onClick={() => addToPlaylist(song)} 
+                            disabled={isIncludedInPlaylist}>
+                        <img src={!isIncludedInPlaylist ? "images/add.svg" : "images/check-solid.svg"} 
+                             alt={!isIncludedInPlaylist ? "add button" : "checked button"} />
                     </button>
                     {/* //TODO: Make a warning: 'This song is already in a playlist, delete it anyway?' */}
                     <button onClick={() => deleteFromLibrary(song)}>
@@ -27,6 +31,7 @@ function LibraryRow ({song, addToPlaylist, deleteFromLibrary}: {
 }
 
 export function SongLibrary (props: {
+    playlist: string[],
     library: Song[],
     addToPlaylist: (song: Song) => void, 
     deleteFromLibrary: (song: Song) => void}) {
@@ -40,10 +45,13 @@ export function SongLibrary (props: {
         } else {
             mainTable =
             props.library.map(item => 
-                                <LibraryRow key={item.id} 
-                                    song={item} 
-                                    addToPlaylist={props.addToPlaylist} 
-                                    deleteFromLibrary={props.deleteFromLibrary}/>)
+
+                <LibraryRow key={item.id} 
+                    isIncludedInPlaylist={props.playlist.some(id => id === item.id)}
+                    song={item} 
+                    addToPlaylist={props.addToPlaylist} 
+                    deleteFromLibrary={props.deleteFromLibrary}/>
+            )
         } 
 
         return(
