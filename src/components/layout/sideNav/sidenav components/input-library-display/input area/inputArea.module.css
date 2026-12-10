@@ -65,6 +65,12 @@
             };
         }
 
+        &.duplicate {
+            outline: var(--main-error-outline);
+            &:focus-visible {
+            outline: var(--main-error-outline)
+            };
+        }
         &:focus-visible {
             outline:var(--accessibility-dark-outline);
         }
@@ -83,9 +89,13 @@
 
         &.error {
             color: var(--main-error-color);
-
-
         }
+
+        &.duplicate {
+            color: var(--main-error-color);
+        }
+
+
     }
 
 }
