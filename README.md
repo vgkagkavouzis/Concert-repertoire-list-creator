@@ -2,7 +2,7 @@
 
 A React + TypeScript app for bands: keep a library of the songs you play, build playlists from it, and use those playlists for concerts and rehearsals.
 
-> **Status:** work in progress. The song library and a single playlist work, with state managed by `useReducer`. Next step: sharing that state through `useContext` so it survives switching sections.
+> **Status:** work in progress. The song library and a single playlist work, with state managed by `useReducer` and shared through `useContext`, so it survives switching sections. Next step: several saved playlists.
 
 <!-- TODO: add a screenshot to the repo (e.g. docs/screenshot.png) and uncomment the line below -->
 https://www.dropbox.com/scl/fi/n6qrq6j2qwkep2inn819k/MVP-screenshot.png?rlkey=nj11wb7c83wmhisowlusvqszu&st=yc8iu0rb&dl=0
@@ -10,7 +10,7 @@ https://www.dropbox.com/scl/fi/n6qrq6j2qwkep2inn819k/MVP-screenshot.png?rlkey=nj
 
 ## The problem
 
-Bands often keep their repertoire in notes apps, chats or spreadsheets. Setlists for gigs and rehearsals get rebuilt by hand every time, and nobody is sure which version is the latest.
+Bands often keep their songs, setlists and rehearsal dates scattered across notes apps, chats and spreadsheets. Setlists get rebuilt for every gig, finding a rehearsal time that suits everyone takes endless messages, and nobody is sure which information is the latest. Band Manager aims to bring it all together: one song library for playlists and concerts, and one shared calendar, so everyone always sees the same plan.
 
 ## How it works
 
@@ -50,7 +50,7 @@ Library ──► Playlists ──► Concerts
 | Library and playlist state in one typed reducer (`useReducer`) | ✅ |
 | Sidebar that switches between sections, including Concerts | ✅ (only Library is built; the others show "Under construction") |
 | Base styling with CSS Modules and CSS custom properties | ✅ |
-| Song state that survives switching sections | ⏳ next (`useContext`) |
+| Song state that survives switching sections (`useContext`) | ✅ |
 | Several saved playlists | ⏳ planned |
 
 ---
@@ -60,7 +60,8 @@ Library ──► Playlists ──► Concerts
 - **Controlled inputs:** one form-state object updated by `handleChange(field, value)`, using computed keys and functional updates.
 - **`useReducer`:** all library and playlist updates live in one pure reducer (`src/store/songsReducer.ts`). Components describe *what happened* with `dispatch({ type, payload })`.
 - **Discriminated unions:** a typed `SongsAction` union, so TypeScript checks every action name and payload and narrows the payload in each `case`.
-- **Lifting state up:** the reducer lives in a parent component, and the tables get data and callbacks through props.
+- **`useContext` + Provider:** `SongsProvider` owns the reducer above all sections, and a custom hook (`useSongs`) gives components typed access to it.
+- **Reusable components:** the Library section reads the context, and the tables get data and callbacks through props, so they can be reused elsewhere.
 - **Immutable updates:** spread to add, `filter` to remove, `...state` to keep unchanged parts.
 - **Derived values:** empty-list checks are computed where they're used, not stored in state.
 - **Single source of truth:** song data lives only in the library. The playlist stores ids and looks songs up with `find`.
@@ -69,7 +70,6 @@ Library ──► Playlists ──► Concerts
 - **Rendering lists** with `map` and `key`s.
 - **TypeScript:** shared types in `src/types`, `satisfies` for typed constant maps, typed event handlers.
 - **CSS Modules** with native CSS nesting and accessible `:focus-visible` outlines.
-- *Coming next:* **`useContext`** to share the reducer's state app-wide.
 
 ---
 
@@ -107,18 +107,20 @@ npm run dev
 ├── public/images/                 # SVG icons (add, delete, done, logo)
 └── src/
     ├── main.tsx                   # Entry point
-    ├── App.tsx                    # Layout: sidebar + active section
+    ├── App.tsx                    # Layout: sidebar + active section, wrapped in SongsProvider
     ├── types/
     │   ├── types.ts               # Shared TypeScript types (Song, SongsState, SongsAction…)
     │   └── const variables.tsx    # Sidebar sections → what each one shows
     ├── store/
-    │   └── songsReducer.ts        # Reducer + initial state for library and playlist
+    │   ├── songsReducer.ts        # Reducer + initial state for library and playlist
+    │   ├── songsContext.ts        # Context + useSongs hook
+    │   └── songsProvider.tsx      # Provider: owns the state, shares it with the app
     └── components/layout/
         ├── main/createPlaylist.tsx    # Placeholder, not used yet
         └── sideNav/
             ├── sideNav.tsx            # Sidebar with logo and section buttons
             └── sidenav components/input-library-display/
-                ├── InputLibraryDisplay.tsx   # Library section; calls useReducer, passes data + dispatch callbacks down
+                ├── InputLibraryDisplay.tsx   # Library section; reads the context, passes data + callbacks down
                 ├── input area/               # Add-song form with validation
                 ├── song library/             # Library table (add to playlist, delete)
                 └── Playlist/                 # Playlist table (remove)
@@ -137,7 +139,7 @@ Each phase is finished and committed before the next one starts.
 
 ### Phase 2: State refactor 🔧 *in progress*
 - [x] Move library and playlist state into `useReducer`
-- [ ] Share it through `useContext`, so it survives switching sections
+- [x] Share it through `useContext`, so it survives switching sections
 - [x] Reference songs by id (delete by id, playlist points to library songs)
 - [x] Deleting a library song also removes it from the playlist
 - [ ] Ask for confirmation before deleting a song that is in the playlist
@@ -163,7 +165,6 @@ Each phase is finished and committed before the next one starts.
 
 ## Known limitations
 
-- **Switching sections clears all songs.** The reducer lives inside the Library section, which unmounts when you leave it. This is fixed in Phase 2 with `useContext`.
 - Data isn't saved, so refreshing the page clears everything.
 - The same song can be added to the playlist twice. Fixed in Phase 2.
 - Only one playlist exists so far.
