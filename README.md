@@ -2,7 +2,7 @@
 
 A React + TypeScript app for bands: keep a library of the songs you play, build playlists from it, and use those playlists for concerts and rehearsals.
 
-> **Status:** work in progress. The song library and a single playlist work. Next step: moving the app's state to `useReducer` + `useContext`.
+> **Status:** work in progress. The song library and a single playlist work, with state managed by `useReducer` and shared through `useContext`, so it survives switching sections. Next step: several saved playlists.
 
 <!-- TODO: add a screenshot to the repo (e.g. docs/screenshot.png) and uncomment the line below -->
 https://www.dropbox.com/scl/fi/n6qrq6j2qwkep2inn819k/MVP-screenshot.png?rlkey=nj11wb7c83wmhisowlusvqszu&st=yc8iu0rb&dl=0
@@ -10,7 +10,7 @@ https://www.dropbox.com/scl/fi/n6qrq6j2qwkep2inn819k/MVP-screenshot.png?rlkey=nj
 
 ## The problem
 
-Bands often keep their repertoire in notes apps, chats or spreadsheets. Setlists for gigs and rehearsals get rebuilt by hand every time, and nobody is sure which version is the latest.
+Bands often keep their songs, setlists and rehearsal dates scattered across notes apps, chats and spreadsheets. Setlists get rebuilt for every gig, finding a rehearsal time that suits everyone takes endless messages, and nobody is sure which information is the latest. Band Manager aims to bring it all together: one song library for playlists and concerts, and one shared calendar, so everyone always sees the same plan.
 
 ## How it works
 
@@ -26,10 +26,10 @@ Library ──► Playlists ──► Concerts
 | Section | What you do there |
 | --- | --- |
 | **Library** | Add the songs your band plays (title and key). |
-| **Playlists** | Build a playlist by picking songs from the library. When it's finished, save it and send it to a concert or a rehearsal. |
-| **Concerts** | A playlist plus concert info: date, venue and band. |
+| **Playlists** | Build a playlist by picking songs from the library. When it's finished, use **Create a concert playlist** to send it to a concert, or send it to a rehearsal. |
+| **Concerts** | The end result: a saved playlist plus concert info (date, venue, band), organised by band and date. A concert keeps its own copy of the setlist (a snapshot with permanent ids), so later library changes don't affect past concerts. |
 | **Rehearsals** | A playlist plus rehearsal info: band, place and purpose (preparing a concert, or growing the repertoire). |
-| **Calendar** | Shows concerts and rehearsals by date. Later, with multiple users, it becomes a meetup scheduler, possibly linked to Google Calendar. |
+| **Calendar** | Shows concerts and rehearsals by date, and helps band members find a common time slot to meet. Later, with multiple users, it may link to Google Calendar. |
 
 **Target user:** a small band or ensemble, and any of its members who plan gigs and rehearsals.
 
@@ -44,10 +44,13 @@ Library ──► Playlists ──► Concerts
 | Song Library table, with delete | ✅ |
 | Add a song from the library to the playlist, remove it again | ✅ |
 | "No songs added yet" message for empty lists | ✅ |
-| Unique ids for every entry (`uuid`) | ✅ |
-| Sidebar that switches between sections | ✅ (only Library is built; the others show "Under construction") |
+| Unique id for every song (`crypto.randomUUID()`), delete by id | ✅ |
+| Playlist stores library song **ids** (single source of truth), not copies | ✅ |
+| Deleting a library song also removes it from the playlist | ✅ |
+| Library and playlist state in one typed reducer (`useReducer`) | ✅ |
+| Sidebar that switches between sections, including Concerts | ✅ (only Library is built; the others show "Under construction") |
 | Base styling with CSS Modules and CSS custom properties | ✅ |
-| Song state that survives switching sections | ⏳ next (`useReducer` + `useContext`) |
+| Song state that survives switching sections (`useContext`) | ✅ |
 | Several saved playlists | ⏳ planned |
 
 ---
@@ -55,13 +58,18 @@ Library ──► Playlists ──► Concerts
 ## What this project practises
 
 - **Controlled inputs:** one form-state object updated by `handleChange(field, value)`, using computed keys and functional updates.
-- **Lifting state up:** library and playlist state live in a parent component and reach the tables through props and callbacks.
-- **Immutable updates:** spread to add, `filter` to remove.
+- **`useReducer`:** all library and playlist updates live in one pure reducer (`src/store/songsReducer.ts`). Components describe *what happened* with `dispatch({ type, payload })`.
+- **Discriminated unions:** a typed `SongsAction` union, so TypeScript checks every action name and payload and narrows the payload in each `case`.
+- **`useContext` + Provider:** `SongsProvider` owns the reducer above all sections, and a custom hook (`useSongs`) gives components typed access to it.
+- **Reusable components:** the Library section reads the context, and the tables get data and callbacks through props, so they can be reused elsewhere.
+- **Immutable updates:** spread to add, `filter` to remove, `...state` to keep unchanged parts.
+- **Derived values:** empty-list checks are computed where they're used, not stored in state.
+- **Single source of truth:** song data lives only in the library. The playlist stores ids and looks songs up with `find`.
+- **Type narrowing:** handling `find` returning `undefined` with an early `return null`.
 - **Conditional rendering** for empty states and validation messages.
 - **Rendering lists** with `map` and `key`s.
 - **TypeScript:** shared types in `src/types`, `satisfies` for typed constant maps, typed event handlers.
 - **CSS Modules** with native CSS nesting and accessible `:focus-visible` outlines.
-- *Coming next:* **`useReducer` + `useContext`** for app-wide state.
 
 ---
 
@@ -71,7 +79,6 @@ Library ──► Playlists ──► Concerts
 - [TypeScript](https://www.typescriptlang.org/)
 - [Vite](https://vite.dev/)
 - CSS Modules
-- [uuid](https://www.npmjs.com/package/uuid)
 - ESLint
 
 No backend yet: all data lives in React state.
@@ -100,17 +107,20 @@ npm run dev
 ├── public/images/                 # SVG icons (add, delete, done, logo)
 └── src/
     ├── main.tsx                   # Entry point
-    ├── App.tsx                    # Layout: sidebar + active section
+    ├── App.tsx                    # Layout: sidebar + active section, wrapped in SongsProvider
     ├── types/
-    │   ├── types.tsx              # Shared TypeScript types
+    │   ├── types.ts               # Shared TypeScript types (Song, SongsState, SongsAction…)
     │   └── const variables.tsx    # Sidebar sections → what each one shows
-    ├── store/                     # (empty) future reducer + context
+    ├── store/
+    │   ├── songsReducer.ts        # Reducer + initial state for library and playlist
+    │   ├── songsContext.ts        # Context + useSongs hook
+    │   └── songsProvider.tsx      # Provider: owns the state, shares it with the app
     └── components/layout/
         ├── main/createPlaylist.tsx    # Placeholder, not used yet
         └── sideNav/
             ├── sideNav.tsx            # Sidebar with logo and section buttons
             └── sidenav components/input-library-display/
-                ├── InputLibraryDisplay.tsx   # Library section; owns library + playlist state
+                ├── InputLibraryDisplay.tsx   # Library section; reads the context, passes data + callbacks down
                 ├── input area/               # Add-song form with validation
                 ├── song library/             # Library table (add to playlist, delete)
                 └── Playlist/                 # Playlist table (remove)
@@ -127,15 +137,20 @@ Each phase is finished and committed before the next one starts.
 - [x] Add songs to a playlist and remove them
 - [x] Sidebar that switches sections
 
-### Phase 2: State refactor 🔧 *next*
-- [ ] Move library and playlist state into `useReducer`
-- [ ] Share it through `useContext`, so it survives switching sections
-- [ ] Reference songs by id (delete by id, playlist points to library songs)
+### Phase 2: State refactor 🔧 *in progress*
+- [x] Move library and playlist state into `useReducer`
+- [x] Share it through `useContext`, so it survives switching sections
+- [x] Reference songs by id (delete by id, playlist points to library songs)
+- [x] Deleting a library song also removes it from the playlist
+- [ ] Ask for confirmation before deleting a song that is in the playlist
+- [ ] No duplicate songs in a playlist
 
 ### Phase 3: Playlists, concerts and rehearsals
 - [ ] Several named playlists, saved and editable
 - [ ] Reorder songs in a playlist
+- [ ] "Create a concert playlist": snapshot a playlist (new permanent ids) and send it to Concerts
 - [ ] Concerts: playlist + date, venue, band
+- [ ] Browse saved concerts by band and date
 - [ ] Rehearsals: playlist + band, place, purpose
 - [ ] Save data in `localStorage`
 - [ ] Deploy (Vercel or Netlify)
@@ -150,8 +165,6 @@ Each phase is finished and committed before the next one starts.
 
 ## Known limitations
 
-- **Switching sections clears all songs.** The state lives inside the Library section, which unmounts when you leave it. This is fixed in Phase 2.
 - Data isn't saved, so refreshing the page clears everything.
-- Delete matches songs by title + key instead of by id.
-- Adding a song to the playlist creates a copy, not a reference to the library entry.
+- The same song can be added to the playlist twice. Fixed in Phase 2.
 - Only one playlist exists so far.

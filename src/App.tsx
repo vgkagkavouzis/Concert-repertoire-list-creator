@@ -2,6 +2,7 @@ import { useState} from 'react'
 import { SideNav } from './components/layout/sideNav/sideNav'
 import { sideNavOptions } from './types/const variables'
 import Styles from './App.module.css'
+import { SongsProvider } from './store/songsProvider'
 
 function App() {
 
@@ -15,12 +16,14 @@ function App() {
 
 
   return (
-    <div className={Styles['container']}>
-      <SideNav clickFunction={sideNavCurrentDisplay}/>
-      <main>
-        {currentChoice ? Object.values(currentChoice)[0] : currentChoiceFail}
-      </main>
-    </div>
+    <SongsProvider>
+      <div className={Styles['container']}>
+        <SideNav clickFunction={sideNavCurrentDisplay}/>
+        <main>
+          {currentChoice ? Object.values(currentChoice)[0] : currentChoiceFail}
+        </main>
+      </div>
+    </SongsProvider>
   )
 }
 

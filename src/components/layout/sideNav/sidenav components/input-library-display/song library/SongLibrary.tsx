@@ -16,6 +16,7 @@ function LibraryRow ({song, addToPlaylist, deleteFromLibrary}: {
                     <button onClick={() => addToPlaylist(song)}>
                         <img src="images/add.svg" alt="add button" />
                     </button>
+                    {/* //TODO: Make a warning: 'This song is already in a playlist, delete it anyway?' */}
                     <button onClick={() => deleteFromLibrary(song)}>
                         <img src="images/delete.svg" alt="delete button" />
                     </button>
@@ -27,13 +28,12 @@ function LibraryRow ({song, addToPlaylist, deleteFromLibrary}: {
 
 export function SongLibrary (props: {
     library: Song[],
-    libraryIsEmpty: boolean, 
     addToPlaylist: (song: Song) => void, 
     deleteFromLibrary: (song: Song) => void}) {
     
         let mainTable: ReactNode;
         
-        if(props.libraryIsEmpty) {
+        if(props.library.length === 0) {
             mainTable = <tr> 
                             <td colSpan={2}>No songs added yet</td> 
                         </tr>
