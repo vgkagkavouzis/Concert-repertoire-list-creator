@@ -47,6 +47,7 @@ Library ──► Playlists ──► Concerts
 | Unique id for every song (`crypto.randomUUID()`), delete by id | ✅ |
 | Playlist stores library song **ids** (single source of truth), not copies | ✅ |
 | Deleting a library song also removes it from the playlist | ✅ |
+| No duplicates: the form rejects a song with the same title + key, and a song can only be in the playlist once | ✅ |
 | Library and playlist state in one typed reducer (`useReducer`) | ✅ |
 | Sidebar that switches between sections, including Concerts | ✅ (only Library is built; the others show "Under construction") |
 | Base styling with CSS Modules and CSS custom properties | ✅ |
@@ -143,7 +144,7 @@ Each phase is finished and committed before the next one starts.
 - [x] Reference songs by id (delete by id, playlist points to library songs)
 - [x] Deleting a library song also removes it from the playlist
 - [ ] Ask for confirmation before deleting a song that is in the playlist
-- [ ] No duplicate songs in a playlist
+- [x] No duplicate songs in the library or playlist
 
 ### Phase 3: Playlists, concerts and rehearsals
 - [ ] Several named playlists, saved and editable
@@ -166,5 +167,4 @@ Each phase is finished and committed before the next one starts.
 ## Known limitations
 
 - Data isn't saved, so refreshing the page clears everything.
-- The same song can be added to the playlist twice. Fixed in Phase 2.
 - Only one playlist exists so far.
