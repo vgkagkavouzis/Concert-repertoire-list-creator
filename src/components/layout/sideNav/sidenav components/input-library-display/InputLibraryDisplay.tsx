@@ -11,8 +11,10 @@ export function InputLibraryDisplay () {
     return (
         <div className={Styles['container']}>
             <div>
-                <InputArea onAddSong={(songForAdd) => dispatch({type: 'addSong', payload: songForAdd})}/>
+                <InputArea onAddSong={(songForAdd) => dispatch({type: 'addSong', payload: songForAdd})}
+                           library={state.library}/>
                 <SongLibrary 
+                    playlist={state.playlist}
                     library={state.library} 
                     addToPlaylist={(song) => dispatch({type: 'addToPlaylist', payload: song})} 
                     deleteFromLibrary={(song) => dispatch({type: 'deleteFromLibrary', payload: song})}/>

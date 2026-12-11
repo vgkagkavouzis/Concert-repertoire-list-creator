@@ -3,8 +3,11 @@ import { type InputIdentifier, type InputProps, type FormValues, type MessageDat
 import Styles from './inputArea.module.css';
 
 const emptyForm: FormValues = {title: '', keySignature: ''};
-
 const InputMessagesToUser = {
+    duplicateSong: {
+        text: 'This song already exists in this key',
+        specialClass: 'duplicate'
+    },
     inputIsempty: {
         text: 'Input something', 
         specialClass: 'error'
@@ -15,7 +18,12 @@ const InputMessagesToUser = {
     }
 } satisfies Record<string, MessageData>;
 
-export function Input ({id, labelText, changeFunction, value, type = 'text', message, ...props}: InputProps) {
+const emptyMessages: {title: MessageData, keySignature: MessageData} = 
+    {title: InputMessagesToUser.emptyMessage,
+     keySignature: InputMessagesToUser.emptyMessage
+}
+
+function Input ({id, labelText, changeFunction, value, type = 'text', message, ...props}: InputProps) {
     return(
         <div className={Styles['parent-label-input-container']}>
             <label htmlFor={id}>{labelText}</label>
@@ -31,7 +39,7 @@ export function Input ({id, labelText, changeFunction, value, type = 'text', mes
     
 }
 
-export function InputMessageArea ({msg}: {msg: MessageData}) {
+function InputMessageArea ({msg}: {msg: MessageData}) {
     if (msg.text === '') {
         return  null;
     } 
@@ -42,22 +50,33 @@ export function InputMessageArea ({msg}: {msg: MessageData}) {
     );
 }
 
-export function InputArea ({onAddSong}: {onAddSong: (song: Song) => void}) {
+export function InputArea ({onAddSong, library}: {onAddSong: (song: Song) => void, library: Song[]}) {
 
 const [mainInput, setMainInput] = useState<FormValues>(emptyForm);
 const [message, setMessage] = useState<{title: MessageData, keySignature: MessageData}>({title: InputMessagesToUser.emptyMessage, keySignature: InputMessagesToUser.emptyMessage})
     
+    function isDuplicate (input: FormValues): boolean {
+        return (
+            library.some(song => 
+                song.title.trim().toLowerCase() === input.title.trim().toLowerCase()
+                && song.keySignature.trim().toLowerCase() === input.keySignature.trim().toLowerCase()
+            )
+        )
+    }
+
     function handleChange (inputIdentifier: InputIdentifier, newValue: string) {
-        
-        if (newValue.trim() !== '') {
-            setMessage(prev=>  {return {...prev, [inputIdentifier]: InputMessagesToUser.emptyMessage}})
-        } 
-        setMainInput (prev => {
-            return {
-                ...prev,
-                [inputIdentifier]: newValue
-            }
-        })
+        const nextInput = {...mainInput, [inputIdentifier]:newValue}
+        setMainInput (nextInput);
+
+        if (newValue.trim() === '') {
+            setMessage({...emptyMessages, [inputIdentifier]: InputMessagesToUser.inputIsempty})
+        } else if (isDuplicate(nextInput)) {
+            setMessage({title: InputMessagesToUser.duplicateSong, 
+                keySignature: InputMessagesToUser.emptyMessage})
+        } else {
+            setMessage({title: InputMessagesToUser.emptyMessage, 
+                keySignature: InputMessagesToUser.emptyMessage})
+        }
     }
 
     function isOkForInput (input: FormValues): boolean {
@@ -75,6 +94,12 @@ const [message, setMessage] = useState<{title: MessageData, keySignature: Messag
                 )
             }
         })
+
+        if (isDuplicate(input)) {
+            isOk = false;
+            setMessage({title: InputMessagesToUser.duplicateSong, 
+                        keySignature: InputMessagesToUser.emptyMessage})
+        }
         return isOk;
     }
 

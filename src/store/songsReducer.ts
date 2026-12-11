@@ -12,11 +12,16 @@ export function songsReducer (state: SongsState, action: SongsAction): SongsStat
                 ...state,
                 library: [...state.library, action.payload],
             }
-        case 'addToPlaylist':
+        case 'addToPlaylist': {
+            const isAlreadyIn = state.playlist.some(id => id === action.payload.id);
+            if (isAlreadyIn) {
+                return state;
+            }
             return {
                 ...state,
                 playlist: [...state.playlist, action.payload.id]
             }
+        }
         case 'removeFromPlaylist':
             return {
                 ...state,
