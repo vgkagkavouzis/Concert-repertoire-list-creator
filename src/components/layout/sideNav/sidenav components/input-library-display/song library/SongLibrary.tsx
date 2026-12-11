@@ -10,6 +10,17 @@ function LibraryRow ({song, addToPlaylist, deleteFromLibrary, isIncludedInPlayli
     isIncludedInPlaylist: boolean
 }) {
     
+    function handleDelete () {
+        const message = 'This song is already in a playlist, delete it anyway?';           
+            if (isIncludedInPlaylist) {
+                if (window.confirm(message)) {
+                    deleteFromLibrary(song);
+                } else return;
+            } else {
+                deleteFromLibrary(song);
+            }
+    }
+
     return(
         <tr>
             <td>{song.title}</td>
@@ -20,8 +31,7 @@ function LibraryRow ({song, addToPlaylist, deleteFromLibrary, isIncludedInPlayli
                         <img src={!isIncludedInPlaylist ? "images/add.svg" : "images/check-solid.svg"} 
                              alt={!isIncludedInPlaylist ? "add button" : "checked button"} />
                     </button>
-                    {/* //TODO: Make a warning: 'This song is already in a playlist, delete it anyway?' */}
-                    <button onClick={() => deleteFromLibrary(song)}>
+                    <button onClick={handleDelete}>
                         <img src="images/delete.svg" alt="delete button" />
                     </button>
                 </div>
