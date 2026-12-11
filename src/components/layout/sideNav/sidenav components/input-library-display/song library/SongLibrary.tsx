@@ -11,14 +11,14 @@ function LibraryRow ({song, addToPlaylist, deleteFromLibrary, isIncludedInPlayli
 }) {
     
     function handleDelete () {
-        const message = 'This song is already in a playlist, delete it anyway?';           
-            if (isIncludedInPlaylist) {
-                if (window.confirm(message)) {
-                    deleteFromLibrary(song);
-                } else return;
-            } else {
+        const message = 'This song is already in a playlist, delete it anyway?';
+        if (isIncludedInPlaylist) {
+            if (window.confirm(message)) {
                 deleteFromLibrary(song);
             }
+        } else {
+            deleteFromLibrary(song);
+        }
     }
 
     return(
