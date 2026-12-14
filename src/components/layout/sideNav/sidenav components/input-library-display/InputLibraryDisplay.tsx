@@ -9,7 +9,7 @@ export function InputLibraryDisplay () {
     const {state, dispatch} = useSongs()
 
     return (
-        <div className={Styles['container']}>
+        <section className={Styles['container']}>
             <div>
                 <InputArea onAddSong={(songForAdd) => dispatch({type: 'addSong', payload: songForAdd})}
                            library={state.library}/>
@@ -25,6 +25,6 @@ export function InputLibraryDisplay () {
                 lib={state.library}
                 addPlaylistToSavedPlaylists={(list) => dispatch({type: 'addToSavedPlaylists', payload: list})}
                 />
-        </div>
+        </section>
     )
 }
