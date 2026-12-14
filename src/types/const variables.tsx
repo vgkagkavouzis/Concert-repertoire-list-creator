@@ -1,5 +1,6 @@
 import { type SideNavOptions } from "./types"
 import { InputLibraryDisplay } from "../components/layout/sideNav/sidenav components/input-library-display/InputLibraryDisplay"
+import { PlaylistsDisplayArea } from "../components/layout/sideNav/sidenav components/input-library-display/PlaylistsDisplayArea/PlaylistsDisplayArea"
 import Styles from '../App.module.css'
 
 
@@ -10,7 +11,7 @@ export const underConstruction = <div className={Styles['under-construction']}>
                                 
 export const sideNavOptions: SideNavOptions = [
     {Library: <InputLibraryDisplay/>}, 
-    {Playlists: underConstruction}, 
+    {Playlists: <PlaylistsDisplayArea/>}, 
     {Concerts: underConstruction},
     {Calendar: underConstruction}, 
     {Notes: underConstruction}, 
