@@ -1,0 +1,19 @@
+.cta-btn {
+    border: var(--border-main) ;
+    border-color: transparent;
+    border-radius: var(--border-radius-larger-sections);
+    background-color: var(--focus-color);
+    color: var(--background-color-main-white);
+    padding: .5rem 1rem;
+
+    &:focus-visible {
+        outline: var(--accessibility-light-outline);
+    }
+}
+
+
+/* fix buttons */
+   
+   
+   
+   

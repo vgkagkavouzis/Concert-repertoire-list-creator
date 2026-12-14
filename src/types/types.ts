@@ -27,7 +27,8 @@ export type SideNavOptions = [
 // STATE
 export type SongsState = {
     library: Song[];
-    playlist: string[];
+    currentPlaylist: string[];
+    savedPlaylists: SavedPlaylist[];
 }
 
 export type FormValues = {
@@ -45,9 +46,18 @@ export type SongsAction =
     {type: 'addSong'; payload: Song} |
     {type: 'addToPlaylist'; payload: Song} |
     {type: 'removeFromPlaylist'; payload: string} |
-    {type: 'deleteFromLibrary'; payload: Song}
+    {type: 'deleteFromLibrary'; payload: Song} |
+    {type: 'addToSavedPlaylists'; payload: SavedPlaylist}
 
 export type SongContextValue = {
     state: SongsState;
     dispatch: React.ActionDispatch<[action: SongsAction]>;
 }
+
+//Playlists
+export type SavedPlaylist = {
+    id: string;
+    name: string;
+    songsIds: string[];    
+}
+

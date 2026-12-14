@@ -1,6 +1,8 @@
 import {type Song } from '../../../../../../types/types';
-import Styles from './playlist.module.css';
+import Styles from './CurrentPlaylist.module.css';
 import type { ReactNode } from "react";
+import { CtaButton } from '../../../../../UI/CtaButton';
+import { type SavedPlaylist } from '../../../../../../types/types';
 
 
 function List ({songId, removeSong, library}: {songId: string, removeSong: (song: string) => void, library: Song[]}){
@@ -24,11 +26,23 @@ function List ({songId, removeSong, library}: {songId: string, removeSong: (song
     )
 }
 
-export function Playlist ({list, removeSong, lib}: {
+export function CurrentPlaylist ({list, removeSong, lib, addPlaylistToSavedPlaylists}: {
     list: string[], 
     removeSong: (song: string) => void,
-    lib: Song[]}
+    lib: Song[],
+    addPlaylistToSavedPlaylists: (currentList: SavedPlaylist) => void }
     ) {
+
+        const playlistNameDefault = 'My playlist'
+
+        function formatCurrentList (list: string[]): SavedPlaylist {
+            const id = crypto.randomUUID();
+            return {
+                id: id,
+                name: playlistNameDefault,
+                songsIds: [...list]
+            }
+        }
 
         let mainTable: ReactNode;
         if(list.length === 0) {
@@ -43,13 +57,20 @@ export function Playlist ({list, removeSong, lib}: {
                                     removeSong={removeSong}
                                     library={lib}
                 />)
-
         }
 
         return (
             <div className={Styles['table-container']}>
-                <div className={Styles['table-title']}>
-                    <h3>My Playlist</h3>
+                <div className={Styles['table-header']}>
+                    <div className={Styles['table-title']}>
+                        <h3>My Playlist</h3>
+                        <button>
+                            <img src="images/pen-to-square-regular.svg" alt="edit title button" />
+                        </button>
+                    </div>
+                    <CtaButton className={Styles['save-playlist-btn']}
+                                onClick={() => addPlaylistToSavedPlaylists(formatCurrentList(list))}
+                    >Save</CtaButton>
                 </div>
                 <div className={Styles['table-and-button-container']}>
                     <table>

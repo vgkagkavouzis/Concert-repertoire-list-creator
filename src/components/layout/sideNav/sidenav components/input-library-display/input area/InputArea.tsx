@@ -1,6 +1,7 @@
 import { useState, type SubmitEvent } from "react";
 import { type InputIdentifier, type InputProps, type FormValues, type MessageData, type Song,} from "../../../../../../types/types";
 import Styles from './inputArea.module.css';
+import { CtaButton } from "../../../../../UI/CtaButton";
 
 const emptyForm: FormValues = {title: '', keySignature: ''};
 const InputMessagesToUser = {
@@ -127,7 +128,7 @@ const [message, setMessage] = useState<{title: MessageData, keySignature: Messag
                         value={mainInput.keySignature}  
                         message={message.keySignature}        
                         changeFunction={(e) => {handleChange ('keySignature', e.target.value);}}/>
-                <button type='submit'>Add</button>
+                <CtaButton type='submit' className={Styles['add-input-btn']}>Add</CtaButton>
             </form>
         </div>
     )
