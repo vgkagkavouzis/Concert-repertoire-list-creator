@@ -1,11 +1,11 @@
 import {type Song } from '../../../../../../types/types';
 import Styles from './CurrentPlaylist.module.css';
-import type { ReactNode } from "react";
+import { type ReactNode, type SubmitEvent} from "react";
 import { CtaButton } from '../../../../../UI/CtaButton';
 import { type SavedPlaylist } from '../../../../../../types/types';
 
 
-function List ({songId, removeSong, library}: {songId: string, removeSong: (song: string) => void, library: Song[]}){
+function CurrentPlaylistItem ({songId, removeSong, library}: {songId: string, removeSong: (song: string) => void, library: Song[]}){
     const currentSong = library.find(song => song.id === songId);
 
     if (!currentSong) {
@@ -32,14 +32,23 @@ export function CurrentPlaylist ({list, removeSong, lib, addPlaylistToSavedPlayl
     lib: Song[],
     addPlaylistToSavedPlaylists: (currentList: SavedPlaylist) => void }
     ) {
+        // const [name, setName] = useState('')
+        // const nameInput = useRef(null);
 
-        const playlistNameDefault = 'My playlist'
+
+        function handleSubmit (e: SubmitEvent<HTMLFormElement>) {
+            e.preventDefault();
+            // const newValue = nameInput.current.value;
+            // setName(newValue);
+        }
+
+        const startingName = 'My Playlist'
 
         function formatCurrentList (list: string[]): SavedPlaylist {
             const id = crypto.randomUUID();
             return {
                 id: id,
-                name: playlistNameDefault,
+                name: startingName,
                 songsIds: [...list]
             }
         }
@@ -51,23 +60,29 @@ export function CurrentPlaylist ({list, removeSong, lib, addPlaylistToSavedPlayl
                         </tr>
         } else {
             mainTable = 
-                list.map(songId=> <List 
-                                    key={songId} 
-                                    songId={songId} 
-                                    removeSong={removeSong}
-                                    library={lib}
+                list.map(songId=> 
+                    <CurrentPlaylistItem 
+                        key={songId} 
+                        songId={songId} 
+                        removeSong={removeSong}
+                        library={lib}
                 />)
         }
 
         return (
             <div className={Styles['table-container']}>
                 <div className={Styles['table-header']}>
-                    <div className={Styles['table-title']}>
-                        <h3>My Playlist</h3>
+                    <form className={Styles['table-title']}
+                          onSubmit={handleSubmit} 
+                          >
+                        <input 
+                        // ref={nameInput}
+                               type="text"
+                               placeholder='My playlist'/>
                         <button>
                             <img src="images/pen-to-square-regular.svg" alt="edit title button" />
                         </button>
-                    </div>
+                    </form>
                     <CtaButton className={Styles['save-playlist-btn']}
                                 onClick={() => addPlaylistToSavedPlaylists(formatCurrentList(list))}
                     >Save</CtaButton>
