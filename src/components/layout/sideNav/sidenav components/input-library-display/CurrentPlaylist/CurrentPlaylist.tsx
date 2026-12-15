@@ -24,8 +24,9 @@ function CurrentPlaylistItem ({
             <td>{currentSong.title}</td>
             <td>{currentSong.keySignature}
                <div className={Styles['buttons-div']}>
-                    <button onClick={() => removeSong(currentSong.id)}>
-                        <img src="images/delete.svg" alt="delete button" />
+                    <button onClick={() => removeSong(currentSong.id)}
+                            aria-label={`Remove ${currentSong.title} from playlist`}>
+                        <img src="images/delete.svg" alt="" />
                     </button>
                 </div>
             </td>
@@ -63,7 +64,7 @@ export function CurrentPlaylist ({
     let mainTable: ReactNode;
     if(listIsEmpty) {
         mainTable = <tr> 
-                        <td id={'list-is-empty-message'} colSpan={2}>No songs added yet. Add one to save.</td> 
+                        <td id='list-is-empty-message' colSpan={2}>No songs added yet. Add one to save.</td> 
                     </tr>
     } else {
         mainTable = 
@@ -83,13 +84,14 @@ export function CurrentPlaylist ({
                         onSubmit={(e) => e.preventDefault()} 
                         >
                     <input 
+                            aria-label='Playlist name'
                             value={list.name}
                             type="text"
                             placeholder='My playlist'
                             onChange={(e) => addName(e.target.value)}
                             />
-                    <button>
-                        <img src="images/pen-to-square-regular.svg" alt="edit title button" />
+                    <button aria-label='Edit playlist title'>
+                        <img src="images/pen-to-square-regular.svg" alt="" />
                     </button>
                 </form>
                 <CtaButton className={Styles['save-playlist-btn']} 

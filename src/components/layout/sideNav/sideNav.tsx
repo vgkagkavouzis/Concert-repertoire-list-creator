@@ -8,7 +8,7 @@ export function SideNav ({clickFunction}: {clickFunction(choice: string): void})
     return(
         <nav>
             <div className={Styles.header}>
-                <img src={Image}/>
+                <img src={Image} alt=''/>
                 <h1>Band Manager</h1>    
             </div>
             <ul className={Styles['list-components']}>

@@ -31,12 +31,14 @@ function LibraryRow ({
             <td>{song.keySignature}
                 <div className={Styles['buttons-div']}>
                     <button onClick={() => addToCurrentPlaylist(song)} 
-                            disabled={isIncludedInPlaylist}>
+                            disabled={isIncludedInPlaylist}
+                            aria-label={!isIncludedInPlaylist ? `Add ${song.title} to playlist` : `${song.title} is already in the playlist`}>
                         <img src={!isIncludedInPlaylist ? "images/add.svg" : "images/check-solid.svg"} 
-                            alt={!isIncludedInPlaylist ? "add button" : "checked button"} />
+                            alt='' />
                     </button>
-                    <button onClick={handleDelete}>
-                        <img src="images/delete.svg" alt="delete button" />
+                    <button onClick={handleDelete}
+                            aria-label={`Delete ${song.title} from library`}>
+                        <img src="images/delete.svg" alt="" />
                     </button>
                 </div>
             </td>
