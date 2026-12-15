@@ -27,7 +27,7 @@ Library ──► Playlists ──► Concerts
 | --- | --- |
 | **Library** | Add the songs your band plays (title and key). |
 | **Playlists** | Build a playlist by picking songs from the library. When it's finished, use **Create a concert playlist** to send it to a concert, or send it to a rehearsal. |
-| **Concerts** | The end result: a saved playlist plus concert info (date, venue, band), organised by band and date. A concert keeps its own copy of the setlist (a snapshot with permanent ids), so later library changes don't affect past concerts. |
+| **Concerts** | The end result: a saved playlist plus concert info (date, venue, band), organised by band and date. A concert keeps its own copy of the setlist, so later library changes don't affect it, and it can still be edited. |
 | **Rehearsals** | A playlist plus rehearsal info: band, place and purpose (preparing a concert, or growing the repertoire). |
 | **Calendar** | Shows concerts and rehearsals by date, and helps band members find a common time slot to meet. Later, with multiple users, it may link to Google Calendar. |
 
@@ -149,7 +149,7 @@ Each phase is finished and committed before the next one starts.
 ### Phase 3: Playlists, concerts and rehearsals
 - [ ] Several named playlists, saved and editable
 - [ ] Reorder songs in a playlist
-- [ ] "Create a concert playlist": snapshot a playlist (new permanent ids) and send it to Concerts
+- [ ] "Create a concert playlist": copy a playlist into Concerts, where it stays editable
 - [ ] Concerts: playlist + date, venue, band
 - [ ] Browse saved concerts by band and date
 - [ ] Rehearsals: playlist + band, place, purpose
