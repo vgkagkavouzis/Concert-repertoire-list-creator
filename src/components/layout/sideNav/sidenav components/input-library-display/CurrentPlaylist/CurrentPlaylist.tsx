@@ -52,11 +52,12 @@ export function CurrentPlaylist ({list, removeSong, lib, addPlaylistToSavedPlayl
                 songsIds: [...list]
             }
         }
-
+        const listIsEmpty = list.length === 0;
+        
         let mainTable: ReactNode;
-        if(list.length === 0) {
+        if(listIsEmpty) {
             mainTable = <tr> 
-                            <td colSpan={2}>No songs added yet</td> 
+                            <td id={'list-is-empty-message'} colSpan={2}>No songs added yet. Add one to save.</td> 
                         </tr>
         } else {
             mainTable = 
@@ -83,7 +84,9 @@ export function CurrentPlaylist ({list, removeSong, lib, addPlaylistToSavedPlayl
                             <img src="images/pen-to-square-regular.svg" alt="edit title button" />
                         </button>
                     </form>
-                    <CtaButton className={Styles['save-playlist-btn']}
+                    <CtaButton className={Styles['save-playlist-btn']} 
+                                disabled={listIsEmpty}
+                                aria-describedby={listIsEmpty ? 'list-is-empty-message' : undefined}
                                 onClick={() => addPlaylistToSavedPlaylists(formatCurrentList(list))}
                     >Save</CtaButton>
                 </div>

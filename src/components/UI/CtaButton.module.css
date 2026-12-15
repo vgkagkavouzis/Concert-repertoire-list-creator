@@ -5,11 +5,23 @@
     background-color: var(--focus-color);
     color: var(--background-color-main-white);
     padding: .5rem 1rem;
+    transform: scale(1);
+    transition: transform 100ms ease-in;
 
     &:focus-visible {
         outline: var(--accessibility-light-outline);
     }
-}
+
+    &:active {
+        transform: scale(0.9);
+
+    }
+
+    &:disabled {
+        background-color: rgb(192, 173, 203);
+        cursor: not-allowed;
+    }
+}   
 
 
 /* fix buttons */
