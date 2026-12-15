@@ -16,7 +16,7 @@ export function InputLibraryDisplay () {
                 <SongLibrary 
                     playlist={state.currentPlaylist}
                     library={state.library} 
-                    addToPlaylist={(song) => dispatch({type: 'addToPlaylist', payload: song})} 
+                    addToCurrentPlaylist={(song) => dispatch({type: 'addToCurrentPlaylist', payload: song})} 
                     deleteFromLibrary={(song) => dispatch({type: 'deleteFromLibrary', payload: song})}/>
             </div>
             <CurrentPlaylist 

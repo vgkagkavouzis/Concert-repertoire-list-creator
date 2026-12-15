@@ -2,7 +2,10 @@ import { type SongsState, type SongsAction } from "../types/types"
 
 export const songsInitialState: SongsState = {
     library: [],
-    currentPlaylist: [],
+    currentPlaylist: {
+        name: '',
+        songsIds: []
+    },
     savedPlaylists: []
 }
 
@@ -13,26 +16,30 @@ export function songsReducer (state: SongsState, action: SongsAction): SongsStat
                 ...state,
                 library: [...state.library, action.payload],
             }
-        case 'addToPlaylist': {
-            const isAlreadyIn = state.currentPlaylist.some(id => id === action.payload.id);
+        case 'addToCurrentPlaylist': {
+            const isAlreadyIn = state.currentPlaylist.songsIds.some(id => id === action.payload.id);
             if (isAlreadyIn) {
                 return state;
             }
             return {
                 ...state,
-                currentPlaylist: [...state.currentPlaylist, action.payload.id]
+                currentPlaylist: {...state.currentPlaylist, songsIds: [...state.currentPlaylist.songsIds, action.payload.id]}
             }
         }
+        case 'addNameToCurrentPlaylist':
+            return {
+                ...state, currentPlaylist: {...state.currentPlaylist, name: action.payload, }
+            }
         case 'removeFromPlaylist':
             return {
                 ...state,
-                currentPlaylist: state.currentPlaylist.filter(id => id !== action.payload)
+                currentPlaylist: {...state.currentPlaylist, songsIds: state.currentPlaylist.songsIds.filter(id => id !== action.payload)}
             }
         case 'deleteFromLibrary':
             return {
                 ...state,
                 library: state.library.filter(song => song.id !== action.payload.id),
-                currentPlaylist: state.currentPlaylist.filter(id => id !== action.payload.id)
+                currentPlaylist: {...state.currentPlaylist, songsIds: state.currentPlaylist.songsIds.filter(id => id !== action.payload.id)}
             }
         case 'addToSavedPlaylists':
             return{

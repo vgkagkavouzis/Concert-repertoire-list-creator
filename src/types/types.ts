@@ -27,8 +27,13 @@ export type SideNavOptions = [
 // STATE
 export type SongsState = {
     library: Song[];
-    currentPlaylist: string[];
+    currentPlaylist: CurrentPlaylistProps;
     savedPlaylists: SavedPlaylist[];
+}
+
+export type CurrentPlaylistProps = {
+    name: string;
+    songsIds: string[];
 }
 
 export type FormValues = {
@@ -44,7 +49,8 @@ export type Song = {
 
 export type SongsAction = 
     {type: 'addSong'; payload: Song} |
-    {type: 'addToPlaylist'; payload: Song} |
+    {type: 'addToCurrentPlaylist'; payload: Song} |
+    {type: 'addNameToCurrentPlaylist'; payload: string} |
     {type: 'removeFromPlaylist'; payload: string} |
     {type: 'deleteFromLibrary'; payload: Song} |
     {type: 'addToSavedPlaylists'; payload: SavedPlaylist}
