@@ -24,6 +24,7 @@ export function InputLibraryDisplay () {
                 removeSong={(songId) => dispatch({type: 'removeFromPlaylist', payload: songId})}
                 lib={state.library}
                 addPlaylistToSavedPlaylists={(list) => dispatch({type: 'addToSavedPlaylists', payload: list})}
+                addName={(name) => dispatch({type: 'addNameToCurrentPlaylist', payload: name})}
                 />
         </section>
     )

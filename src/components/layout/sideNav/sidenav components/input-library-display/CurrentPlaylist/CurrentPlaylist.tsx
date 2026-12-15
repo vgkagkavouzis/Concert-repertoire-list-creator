@@ -1,6 +1,6 @@
 import type { Song, CurrentPlaylistProps } from '../../../../../../types/types';
 import Styles from './CurrentPlaylist.module.css';
-import { type ReactNode, type SubmitEvent} from "react";
+import { type ReactNode} from "react";
 import { CtaButton } from '../../../../../UI/CtaButton';
 import { type SavedPlaylist } from '../../../../../../types/types';
 
@@ -8,10 +8,10 @@ import { type SavedPlaylist } from '../../../../../../types/types';
 function CurrentPlaylistItem ({
     songId, 
     removeSong, 
-    library
+    library,
 }: {songId: string, 
     removeSong: (song: string) => void, 
-    library: Song[]
+    library: Song[],
 }){
     const currentSong = library.find(song => song.id === songId);
 
@@ -37,33 +37,26 @@ export function CurrentPlaylist ({
         list, 
         removeSong, 
         lib, 
-        addPlaylistToSavedPlaylists
+        addPlaylistToSavedPlaylists,
+        addName
     }: {
         list: CurrentPlaylistProps, 
         removeSong: (song: string) => void,
         lib: Song[],
-        addPlaylistToSavedPlaylists: (currentList: SavedPlaylist) => void 
+        addPlaylistToSavedPlaylists: (currentList: SavedPlaylist) => void,
+        addName: (name: string) => void
     }
 ) {
-    // const [name, setName] = useState('')
-    // const nameInput = useRef(null);
-
-
-    function handleSubmit (e: SubmitEvent<HTMLFormElement>) {
-        e.preventDefault();
-        // const newValue = nameInput.current.value;
-        // setName(newValue);
-    }
-
-    const startingName = 'My Playlist'
-
-    function formatCurrentList (list: string[]): SavedPlaylist {
-        const id = crypto.randomUUID();
-        return {
-            id: id,
-            name: startingName,
-            songsIds: [...list]
-        }
+    // const emptyName = list.name.trim() === '';
+    function formatCurrentList (list: CurrentPlaylistProps): SavedPlaylist {
+        // if (!emptyName) {
+            const id = crypto.randomUUID();
+            return {
+                id: id,
+                name: list.name,
+                songsIds: list.songsIds
+            }
+        // }
     }
     const listIsEmpty = list.songsIds.length === 0;
     
@@ -87,12 +80,14 @@ export function CurrentPlaylist ({
         <div className={Styles['table-container']}>
             <div className={Styles['table-header']}>
                 <form className={Styles['table-title']}
-                        onSubmit={handleSubmit} 
+                        onSubmit={(e) => e.preventDefault()} 
                         >
                     <input 
-                    // ref={nameInput}
+                            value={list.name}
                             type="text"
-                            placeholder='My playlist'/>
+                            placeholder='My playlist'
+                            onChange={(e) => addName(e.target.value)}
+                            />
                     <button>
                         <img src="images/pen-to-square-regular.svg" alt="edit title button" />
                     </button>
@@ -100,7 +95,7 @@ export function CurrentPlaylist ({
                 <CtaButton className={Styles['save-playlist-btn']} 
                             disabled={listIsEmpty}
                             aria-describedby={listIsEmpty ? 'list-is-empty-message' : undefined}
-                            onClick={() => addPlaylistToSavedPlaylists(formatCurrentList(list.songsIds))}
+                            onClick={() => addPlaylistToSavedPlaylists(formatCurrentList(list))}
                 >Save</CtaButton>
             </div>
             <div className={Styles['table-and-button-container']}>
