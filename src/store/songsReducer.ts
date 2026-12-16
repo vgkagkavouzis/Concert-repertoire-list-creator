@@ -3,7 +3,7 @@ import { type SongsState, type SongsAction } from "../types/types"
 export const songsInitialState: SongsState = {
     library: [],
     currentPlaylist: {
-        name: '',
+        name: 'My playlist',
         songsIds: []
     },
     savedPlaylists: []

@@ -1,6 +1,6 @@
 import type { Song, CurrentPlaylistProps } from '../../../../../../types/types';
 import Styles from './CurrentPlaylist.module.css';
-import { type ReactNode} from "react";
+import { type ReactNode, useRef} from "react";
 import { CtaButton } from '../../../../../UI/CtaButton';
 import { type SavedPlaylist } from '../../../../../../types/types';
 
@@ -48,19 +48,24 @@ export function CurrentPlaylist ({
         addName: (name: string) => void
     }
 ) {
-    // const emptyName = list.name.trim() === '';
-    function formatCurrentList (list: CurrentPlaylistProps): SavedPlaylist {
-        // if (!emptyName) {
-            const id = crypto.randomUUID();
-            return {
-                id: id,
-                name: list.name,
-                songsIds: list.songsIds
-            }
-        // }
-    }
+    const inputTitle = useRef<HTMLInputElement>(null);
     const listIsEmpty = list.songsIds.length === 0;
+    const inputIsEmpty = list.name.trim() === '';
     
+
+    const error = <p  id='playlist-name-error'
+                    role='alert'>Write a title
+                  </p>
+
+    function saveAPlaylist (list: CurrentPlaylistProps): SavedPlaylist {
+        const id = crypto.randomUUID();
+        return {
+            id: id,
+            name: list.name,
+            songsIds: list.songsIds
+        }
+    }
+
     let mainTable: ReactNode;
     if(listIsEmpty) {
         mainTable = <tr> 
@@ -80,25 +85,29 @@ export function CurrentPlaylist ({
     return (
         <div className={Styles['table-container']}>
             <div className={Styles['table-header']}>
-                <form className={Styles['table-title']}
-                        onSubmit={(e) => e.preventDefault()} 
-                        >
-                    <input 
+                <div className={Styles['table-title']}>
+                    <input  ref={inputTitle}
                             aria-label='Playlist name'
+                            aria-invalid={inputIsEmpty}
+                            aria-describedby='playlist-name-error'
                             value={list.name}
                             type="text"
-                            placeholder='My playlist'
-                            onChange={(e) => addName(e.target.value)}
+                            onChange={(e) => {
+                                addName(e.target.value);
+                            }}
                             />
-                    <button aria-label='Edit playlist title'>
+                    <button aria-label='Edit playlist title'
+                            onClick={() => inputTitle.current?.focus()}>
                         <img src="images/pen-to-square-regular.svg" alt="" />
                     </button>
-                </form>
+                </div>
+                {inputIsEmpty ? error : null}
                 <CtaButton className={Styles['save-playlist-btn']} 
-                            disabled={listIsEmpty}
+                            disabled={listIsEmpty || inputIsEmpty}
                             aria-describedby={listIsEmpty ? 'list-is-empty-message' : undefined}
-                            onClick={() => addPlaylistToSavedPlaylists(formatCurrentList(list))}
-                >Save</CtaButton>
+                            onClick={() => addPlaylistToSavedPlaylists(saveAPlaylist(list))
+                            }>Save
+                </CtaButton>
             </div>
             <div className={Styles['table-and-button-container']}>
                 <table>
