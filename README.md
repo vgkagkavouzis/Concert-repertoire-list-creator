@@ -2,7 +2,7 @@
 
 A React + TypeScript app for bands: keep a library of the songs you play, build playlists from it, and use those playlists for concerts and rehearsals.
 
-> **Status:** work in progress. The song library and a single playlist work, with state managed by `useReducer` and shared through `useContext`, so it survives switching sections. Next step: several saved playlists.
+> **Status:** work in progress. You can keep a song library, build playlists from it and save several of them, with state managed by `useReducer` and shared through `useContext`, so it survives switching sections. Next step: editing and deleting saved playlists.
 
 <!-- TODO: add a screenshot to the repo (e.g. docs/screenshot.png) and uncomment the line below -->
 https://www.dropbox.com/scl/fi/n6qrq6j2qwkep2inn819k/MVP-screenshot.png?rlkey=nj11wb7c83wmhisowlusvqszu&st=yc8iu0rb&dl=0
@@ -49,10 +49,12 @@ Library ──► Playlists ──► Concerts
 | Deleting a library song also removes it from the playlist | ✅ |
 | No duplicates: the form rejects a song with the same title + key, and a song can only be in the playlist once | ✅ |
 | Library and playlist state in one typed reducer (`useReducer`) | ✅ |
-| Sidebar that switches between sections, including Concerts | ✅ (only Library is built; the others show "Under construction") |
+| Sidebar that switches between sections, including Concerts | ✅ (Library and Playlists are built; the others show "Under construction") |
 | Base styling with CSS Modules and CSS custom properties | ✅ |
 | Song state that survives switching sections (`useContext`) | ✅ |
-| Several saved playlists | ⏳ planned |
+| Save several playlists and see them in the Playlists section | ✅ |
+| Default playlist name, with automatic numbering for duplicates ("My playlist (1)") | ✅ |
+| Edit and delete saved playlists | ⏳ planned |
 
 ---
 
@@ -116,6 +118,7 @@ npm run dev
     │   ├── songsReducer.ts        # Reducer + initial state for library and playlist
     │   ├── songsContext.ts        # Context + useSongs hook
     │   └── songsProvider.tsx      # Provider: owns the state, shares it with the app
+    ├── components/UI/CtaButton.tsx    # Reusable button
     └── components/layout/
         ├── main/createPlaylist.tsx    # Placeholder, not used yet
         └── sideNav/
@@ -124,7 +127,8 @@ npm run dev
                 ├── InputLibraryDisplay.tsx   # Library section; reads the context, passes data + callbacks down
                 ├── input area/               # Add-song form with validation
                 ├── song library/             # Library table (add to playlist, delete)
-                └── Playlist/                 # Playlist table (remove)
+                ├── CurrentPlaylist/          # The playlist being built (name, remove songs, save)
+                └── PlaylistsDisplayArea/     # Playlists section: table of saved playlists
 ```
 
 ---
@@ -138,16 +142,17 @@ Each phase is finished and committed before the next one starts.
 - [x] Add songs to a playlist and remove them
 - [x] Sidebar that switches sections
 
-### Phase 2: State refactor 🔧 *in progress*
+### Phase 2: State refactor ✅ done
 - [x] Move library and playlist state into `useReducer`
 - [x] Share it through `useContext`, so it survives switching sections
 - [x] Reference songs by id (delete by id, playlist points to library songs)
 - [x] Deleting a library song also removes it from the playlist
-- [ ] Ask for confirmation before deleting a song that is in the playlist
+- [x] Ask for confirmation before deleting a song that is in the playlist
 - [x] No duplicate songs in the library or playlist
 
-### Phase 3: Playlists, concerts and rehearsals
-- [ ] Several named playlists, saved and editable
+### Phase 3: Playlists, concerts and rehearsals 🔧 *in progress*
+- [x] Save several named playlists
+- [ ] Edit and delete saved playlists
 - [ ] Reorder songs in a playlist
 - [ ] "Create a concert playlist": copy a playlist into Concerts, where it stays editable
 - [ ] Concerts: playlist + date, venue, band
@@ -167,4 +172,4 @@ Each phase is finished and committed before the next one starts.
 ## Known limitations
 
 - Data isn't saved, so refreshing the page clears everything.
-- Only one playlist exists so far.
+- Saved playlists can't be edited or deleted yet.
