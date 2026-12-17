@@ -42,17 +42,18 @@ export function songsReducer (state: SongsState, action: SongsAction): SongsStat
                 currentPlaylist: {...state.currentPlaylist, songsIds: state.currentPlaylist.songsIds.filter(id => id !== action.payload.id)}
             }
         case 'addToSavedPlaylists':
-            {   let formattedName: string;
-                const isAlreadyIn = state.savedPlaylists.some(list => list.name === action.payload.name.trim());
+            {   const trimmedCurrentName = action.payload.name.trim();
+                let formattedName: string;
+                const isAlreadyIn = state.savedPlaylists.some(list => list.name === trimmedCurrentName);
                 if (isAlreadyIn) {
                     let i = 1;
-                    formattedName = action.payload.name + ` (${i})`;
+                    formattedName = trimmedCurrentName + ` (${i})`;
                     while (state.savedPlaylists.some(list => list.name === formattedName)) {
                         i++;
-                        formattedName = action.payload.name + ` (${i})`;
+                        formattedName = trimmedCurrentName + ` (${i})`;
                     }
                 } else {
-                    formattedName = action.payload.name
+                    formattedName = trimmedCurrentName;
                 }
 
             return {
