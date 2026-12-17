@@ -57,7 +57,9 @@ export function songsReducer (state: SongsState, action: SongsAction): SongsStat
                 }
 
             return {
-                ...state, savedPlaylists: [...state.savedPlaylists, {id: action.payload.id, name: formattedName, songsIds: action.payload.songsIds}]
+                ...state, 
+                currentPlaylist: songsInitialState.currentPlaylist,
+                savedPlaylists: [...state.savedPlaylists, {id: action.payload.id, name: formattedName, songsIds: action.payload.songsIds}]
             }}   
         default:
             return state;
