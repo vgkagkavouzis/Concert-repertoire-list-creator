@@ -1,55 +1,16 @@
 import { useState, type SubmitEvent } from "react";
-import { type InputIdentifier, type InputProps, type FormValues, type MessageData, type Song,} from "../../../../../../types/types";
+import type { InputIdentifier, FormValues, MessageData, Song,} from "../../../../../../types/types";
 import Styles from './inputArea.module.css';
-import { CtaButton } from "../../../../../UI/CtaButton";
+import { CtaButton } from "../../../../../UI/buttons/CtaButton";
+import { emptyMessages, InputMessagesToUser } from "../../../../../UI/messages/messages";
+import { Input } from "../../../../../UI/input/Input";
+
 
 const emptyForm: FormValues = {title: '', keySignature: ''};
-const InputMessagesToUser = {
-    duplicateSong: {
-        text: 'This song already exists in this key',
-        specialClass: 'duplicate'
-    },
-    inputIsempty: {
-        text: 'Input something', 
-        specialClass: 'error'
-    },
-    emptyMessage: {
-        text: '', 
-        specialClass: ''
-    }
-} satisfies Record<string, MessageData>;
 
-const emptyMessages: {title: MessageData, keySignature: MessageData} = 
-    {title: InputMessagesToUser.emptyMessage,
-     keySignature: InputMessagesToUser.emptyMessage
-}
 
-function Input ({id, labelText, changeFunction, value, type = 'text', message, ...props}: InputProps) {
-    return(
-        <div className={Styles['parent-label-input-container']}>
-            <label htmlFor={id}>{labelText}</label>
-            <input id={id} 
-                   value={value} 
-                   type={type} 
-                   onChange={changeFunction} 
-                   className={Styles[message.specialClass]}
-                   {...props}/>
-            <InputMessageArea msg={message}/>
-        </div>
-    )
-    
-}
 
-function InputMessageArea ({msg}: {msg: MessageData}) {
-    if (msg.text === '') {
-        return  null;
-    } 
-    return (
-        <div className={Styles['message']}>
-            <p className={Styles[msg.specialClass]}>{msg.text}</p>
-        </div>
-    );
-}
+
 
 export function InputArea ({onAddSong, library}: {onAddSong: (song: Song) => void, library: Song[]}) {
 
@@ -122,12 +83,12 @@ const [message, setMessage] = useState<{title: MessageData, keySignature: Messag
                         labelText='Title' 
                         value={mainInput.title}
                         message={message.title}     
-                        changeFunction={(e) => {handleChange ('title', e.target.value)}}/>
+                        onChange={(e) => {handleChange ('title', e.target.value)}}/>
                 <Input  id='keySignature' 
                         labelText='Key signature' 
                         value={mainInput.keySignature}  
                         message={message.keySignature}        
-                        changeFunction={(e) => {handleChange ('keySignature', e.target.value);}}/>
+                        onChange={(e) => {handleChange ('keySignature', e.target.value);}}/>
                 <CtaButton type='submit' className={Styles['add-input-btn']}>Add</CtaButton>
             </form>
         </div>

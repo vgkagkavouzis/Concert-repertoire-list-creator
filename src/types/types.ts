@@ -1,15 +1,13 @@
-import { type ChangeEvent, type ReactNode} from "react";
+import type { ReactNode} from "react";
+import type { ComponentProps } from "react";
 
 export type InputIdentifier = 'title' | 'keySignature' ;
 
-export type InputProps = {
+export type InputProps = ComponentProps<'input'> & {
     id: string;
-    labelText: string;
-    value: string;
-    changeFunction: (e: ChangeEvent<HTMLInputElement>) => void;
-    required?: boolean;
-    type?: string;
-    message: MessageData;
+    labelText?: string;
+    message?: MessageData;
+    messageProps?: ComponentProps<'p'>;
 }
 
 

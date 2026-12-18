@@ -1,8 +1,10 @@
 import type { Song, CurrentPlaylistProps } from '../../../../../../types/types';
 import Styles from './CurrentPlaylist.module.css';
 import { type ReactNode, useRef} from "react";
-import { CtaButton } from '../../../../../UI/CtaButton';
+import { CtaButton } from '../../../../../UI/buttons/CtaButton';
 import { type SavedPlaylist } from '../../../../../../types/types';
+import { InputMessagesToUser } from '../../../../../UI/messages/messages';
+import { Input } from '../../../../../UI/input/Input';
 
 
 function CurrentPlaylistItem ({
@@ -53,10 +55,6 @@ export function CurrentPlaylist ({
     const inputIsEmpty = list.name.trim() === '';
     
 
-    const error = <p  id='playlist-name-error'
-                    role='alert'>Write a title
-                  </p>
-
     function saveAPlaylist (list: CurrentPlaylistProps): SavedPlaylist {
         const id = crypto.randomUUID();
         return {
@@ -86,22 +84,30 @@ export function CurrentPlaylist ({
         <div className={Styles['table-container']}>
             <div className={Styles['table-header']}>
                 <div className={Styles['table-title']}>
-                    <input  ref={inputTitle}
-                            aria-label='Playlist name'
-                            aria-invalid={inputIsEmpty}
-                            aria-describedby='playlist-name-error'
-                            value={list.name}
-                            type="text"
-                            onChange={(e) => {
-                                addName(e.target.value);
-                            }}
-                            />
-                    <button aria-label='Edit playlist title'
-                            onClick={() => inputTitle.current?.focus()}>
-                        <img src="images/pen-to-square-regular.svg" alt="" />
-                    </button>
+                    <div className={Styles['table-title-input-penButton']}>
+                        <Input  id='playlistName'  
+                                ref={inputTitle}
+                                aria-label='Playlist name'
+                                aria-invalid={inputIsEmpty}
+                                aria-describedby='playlist-name-error'
+                                value={list.name}
+                                type="text"
+                                onChange={(e) => {
+                                    addName(e.target.value);
+                                }}
+                                message={inputIsEmpty ? InputMessagesToUser?.playlistTitleIsEmpty : undefined}
+                                messageProps={{id:'playlist-name-error'}}
+                                
+                                />
+                        <button id={Styles['edit-pen-btn']}
+                                aria-label='Edit playlist title'
+                                onClick={() => inputTitle.current?.focus()}>
+                            <img src="images/pen-to-square-regular.svg" alt="" />
+                        </button>
+                    </div>
+                    <div className={Styles['table-title-messages']}>
+                    </div>
                 </div>
-                {inputIsEmpty ? error : null}
                 <CtaButton className={Styles['save-playlist-btn']} 
                             disabled={listIsEmpty || inputIsEmpty}
                             aria-describedby={listIsEmpty ? 'list-is-empty-message' : undefined}

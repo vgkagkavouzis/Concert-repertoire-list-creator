@@ -1,0 +1,19 @@
+.message {
+    margin-top: .3rem;
+
+    & p {
+        font-weight: 300;
+        font-size: .75rem;
+
+        &.error {
+            color: var(--main-error-color);
+        }
+
+        &.duplicate {
+            color: var(--main-error-color);
+        }
+
+
+    }
+
+}

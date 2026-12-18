@@ -1,0 +1,44 @@
+.parent-label-input-container {
+    position: relative;
+    min-height: 3.5rem;
+    max-width: 100%;
+    /* margin-top: 1rem; */
+
+    & label {
+        position: absolute;
+        font-size: .7rem;
+        top: -.45rem;
+        left: 0.3rem;
+        padding: 0 .3rem;
+        background-color: var(--background-color-main-white);
+        color:rgb(168, 168, 168);
+        z-index: 2;   
+    }
+
+    & input {
+        border: var(--border-main) ;
+        border-color: var(--border-color-main);
+        border-radius: var(--border-radius-main);
+        width: 100%;
+        height: 2.2rem;
+        padding: .3rem;
+
+
+        &.error {
+            outline: var(--main-error-outline);
+            &:focus-visible {
+            outline: var(--main-error-outline)
+            };
+        }
+
+        &.duplicate {
+            outline: var(--main-error-outline);
+            &:focus-visible {
+            outline: var(--main-error-outline)
+            };
+        }
+        &:focus-visible {
+            outline:var(--accessibility-dark-outline);
+        }
+    }
+}
