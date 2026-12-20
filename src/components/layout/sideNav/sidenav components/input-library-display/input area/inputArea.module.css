@@ -2,9 +2,8 @@
 .inputs-container-form {
 
     display: flex;
-    justify-content: space-around;
     flex-direction: column;
-    height: 16rem;
+    gap: 1.5rem;
     width: var(--left-column-width);
     background-color: var(--background-color-main-white);
     padding: 2rem 1rem 1rem 1rem;

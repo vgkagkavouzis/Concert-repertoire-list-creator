@@ -2,7 +2,7 @@ import { InputArea } from "./input area/InputArea"
 import { SongLibrary } from "./song library/SongLibrary"
 import { CurrentPlaylist } from "./CurrentPlaylist/CurrentPlaylist"
 import Styles from './InputLibraryDisplay.module.css'
-import { useSongs } from "../../../../../store/songsContext"
+import { useSongs } from "../../../../../store/songs/songsContext"
 
 
 export function InputLibraryDisplay () {
