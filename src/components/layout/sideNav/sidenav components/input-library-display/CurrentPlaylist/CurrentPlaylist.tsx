@@ -96,7 +96,7 @@ export function CurrentPlaylist ({
                                     addName(e.target.value);
                                 }}
                                 message={inputIsEmpty ? InputMessagesToUser?.playlistTitleIsEmpty : undefined}
-                                messageProps={{id:'playlist-name-error'}}
+                                messageProps={{id:'playlist-name-error', role: 'alert'}}
                                 
                                 />
                         <button id={Styles['edit-pen-btn']}
@@ -105,8 +105,7 @@ export function CurrentPlaylist ({
                             <img src="images/pen-to-square-regular.svg" alt="" />
                         </button>
                     </div>
-                    <div className={Styles['table-title-messages']}>
-                    </div>
+
                 </div>
                 <CtaButton className={Styles['save-playlist-btn']} 
                             disabled={listIsEmpty || inputIsEmpty}
