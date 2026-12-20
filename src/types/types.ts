@@ -1,15 +1,13 @@
-import { type ChangeEvent, type ReactNode} from "react";
+import type { ReactNode} from "react";
+import type { ComponentProps } from "react";
 
 export type InputIdentifier = 'title' | 'keySignature' ;
 
-export type InputProps = {
+export type InputProps = ComponentProps<'input'> & {
     id: string;
-    labelText: string;
-    value: string;
-    changeFunction: (e: ChangeEvent<HTMLInputElement>) => void;
-    required?: boolean;
-    type?: string;
-    message: MessageData;
+    labelText?: string;
+    message?: MessageData;
+    messageProps?: ComponentProps<'p'>;
 }
 
 
@@ -27,7 +25,13 @@ export type SideNavOptions = [
 // STATE
 export type SongsState = {
     library: Song[];
-    playlist: string[];
+    currentPlaylist: CurrentPlaylistProps;
+    savedPlaylists: SavedPlaylist[];
+}
+
+export type CurrentPlaylistProps = {
+    name: string;
+    songsIds: string[];
 }
 
 export type FormValues = {
@@ -43,11 +47,21 @@ export type Song = {
 
 export type SongsAction = 
     {type: 'addSong'; payload: Song} |
-    {type: 'addToPlaylist'; payload: Song} |
+    {type: 'addToCurrentPlaylist'; payload: Song} |
+    {type: 'addNameToCurrentPlaylist'; payload: string} |
     {type: 'removeFromPlaylist'; payload: string} |
-    {type: 'deleteFromLibrary'; payload: Song}
+    {type: 'deleteFromLibrary'; payload: Song} |
+    {type: 'addToSavedPlaylists'; payload: SavedPlaylist}
 
 export type SongContextValue = {
     state: SongsState;
     dispatch: React.ActionDispatch<[action: SongsAction]>;
 }
+
+//Playlists
+export type SavedPlaylist = {
+    id: string;
+    name: string;
+    songsIds: string[];    
+}
+

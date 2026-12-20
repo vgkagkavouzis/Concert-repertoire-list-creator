@@ -2,7 +2,11 @@ import { type SongsState, type SongsAction } from "../types/types"
 
 export const songsInitialState: SongsState = {
     library: [],
-    playlist: []
+    currentPlaylist: {
+        name: 'My playlist',
+        songsIds: []
+    },
+    savedPlaylists: []
 }
 
 export function songsReducer (state: SongsState, action: SongsAction): SongsState {
@@ -12,28 +16,51 @@ export function songsReducer (state: SongsState, action: SongsAction): SongsStat
                 ...state,
                 library: [...state.library, action.payload],
             }
-        case 'addToPlaylist': {
-            const isAlreadyIn = state.playlist.some(id => id === action.payload.id);
+        case 'addToCurrentPlaylist': {
+            const isAlreadyIn = state.currentPlaylist.songsIds.some(id => id === action.payload.id);
             if (isAlreadyIn) {
                 return state;
             }
             return {
                 ...state,
-                playlist: [...state.playlist, action.payload.id]
+                currentPlaylist: {...state.currentPlaylist, songsIds: [...state.currentPlaylist.songsIds, action.payload.id]}
             }
         }
+        case 'addNameToCurrentPlaylist':
+            return {
+                ...state, currentPlaylist: {...state.currentPlaylist, name: action.payload, }
+            }
         case 'removeFromPlaylist':
             return {
                 ...state,
-                playlist: state.playlist.filter(id => id !== action.payload)
+                currentPlaylist: {...state.currentPlaylist, songsIds: state.currentPlaylist.songsIds.filter(id => id !== action.payload)}
             }
         case 'deleteFromLibrary':
             return {
                 ...state,
                 library: state.library.filter(song => song.id !== action.payload.id),
-                playlist: state.playlist.filter(id => id !== action.payload.id)
+                currentPlaylist: {...state.currentPlaylist, songsIds: state.currentPlaylist.songsIds.filter(id => id !== action.payload.id)}
             }
+        case 'addToSavedPlaylists':
+            {   const trimmedCurrentName = action.payload.name.trim();
+                let formattedName: string;
+                const isAlreadyIn = state.savedPlaylists.some(list => list.name === trimmedCurrentName);
+                if (isAlreadyIn) {
+                    let i = 1;
+                    formattedName = trimmedCurrentName + ` (${i})`;
+                    while (state.savedPlaylists.some(list => list.name === formattedName)) {
+                        i++;
+                        formattedName = trimmedCurrentName + ` (${i})`;
+                    }
+                } else {
+                    formattedName = trimmedCurrentName;
+                }
+
+            return {
+                ...state, 
+                currentPlaylist: songsInitialState.currentPlaylist,
+                savedPlaylists: [...state.savedPlaylists, {id: action.payload.id, name: formattedName, songsIds: action.payload.songsIds}]
+            }}   
         default:
             return state;
-    }
-}
+}}
