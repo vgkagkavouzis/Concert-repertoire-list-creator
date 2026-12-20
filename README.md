@@ -46,7 +46,7 @@ Library ──► Playlists ──► Concerts
 | "No songs added yet" message for empty lists | ✅ |
 | Unique id for every song (`crypto.randomUUID()`), delete by id | ✅ |
 | Playlist stores library song **ids** (single source of truth), not copies | ✅ |
-| Deleting a library song also removes it from the playlist | ✅ |
+| Deleting a library song also removes it from the playlist being built (saved playlists keep it) | ✅ |
 | No duplicates: the form rejects a song with the same title + key, and a song can only be in the playlist once | ✅ |
 | Library and playlist state in one typed reducer (`useReducer`) | ✅ |
 | Sidebar that switches between sections, including Concerts | ✅ (Library and Playlists are built; the others show "Under construction") |
@@ -54,6 +54,8 @@ Library ──► Playlists ──► Concerts
 | Song state that survives switching sections (`useContext`) | ✅ |
 | Save several playlists and see them in the Playlists section | ✅ |
 | Default playlist name, with automatic numbering for duplicates ("My playlist (1)") | ✅ |
+| Save is disabled until the playlist has a song and a name, with an inline message for an empty name | ✅ |
+| The playlist being built resets after saving | ✅ |
 | Edit and delete saved playlists | ⏳ planned |
 
 ---
@@ -64,7 +66,7 @@ Library ──► Playlists ──► Concerts
 - **`useReducer`:** all library and playlist updates live in one pure reducer (`src/store/songsReducer.ts`). Components describe *what happened* with `dispatch({ type, payload })`.
 - **Discriminated unions:** a typed `SongsAction` union, so TypeScript checks every action name and payload and narrows the payload in each `case`.
 - **`useContext` + Provider:** `SongsProvider` owns the reducer above all sections, and a custom hook (`useSongs`) gives components typed access to it.
-- **Reusable components:** the Library section reads the context, and the tables get data and callbacks through props, so they can be reused elsewhere.
+- **Reusable components:** the Library section reads the context, and the tables get data and callbacks through props, so they can be reused elsewhere. The add-song form and the playlist name share one `Input` component (label, input and error message).
 - **Immutable updates:** spread to add, `filter` to remove, `...state` to keep unchanged parts.
 - **Derived values:** empty-list checks are computed where they're used, not stored in state.
 - **Single source of truth:** song data lives only in the library. The playlist stores ids and looks songs up with `find`.
@@ -107,7 +109,7 @@ npm run dev
 ## Project structure
 
 ```
-├── public/images/                 # SVG icons (add, delete, done, logo)
+├── public/images/                 # SVG icons (add, check, delete, done, pen, logo)
 └── src/
     ├── main.tsx                   # Entry point
     ├── App.tsx                    # Layout: sidebar + active section, wrapped in SongsProvider
@@ -118,7 +120,10 @@ npm run dev
     │   ├── songsReducer.ts        # Reducer + initial state for library and playlist
     │   ├── songsContext.ts        # Context + useSongs hook
     │   └── songsProvider.tsx      # Provider: owns the state, shares it with the app
-    ├── components/UI/CtaButton.tsx    # Reusable button
+    ├── components/UI/
+    │   ├── buttons/               # CtaButton: reusable button
+    │   ├── input/                 # Input: label + input + error message
+    │   └── messages/              # Message component and all message texts
     └── components/layout/
         ├── main/createPlaylist.tsx    # Placeholder, not used yet
         └── sideNav/
@@ -173,3 +178,4 @@ Each phase is finished and committed before the next one starts.
 
 - Data isn't saved, so refreshing the page clears everything.
 - Saved playlists can't be edited or deleted yet.
+- A song deleted from the library still counts in saved playlists, but its title and key are lost.
