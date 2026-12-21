@@ -1,4 +1,4 @@
-import { type SongsState, type SongsAction } from "../types/types"
+import type { SongsState, SongsAction } from "../../types/types";
 
 export const songsInitialState: SongsState = {
     library: [],

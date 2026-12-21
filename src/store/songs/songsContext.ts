@@ -1,5 +1,5 @@
 import {createContext, useContext} from "react";
-import type { SongContextValue } from "../types/types";
+import type { SongContextValue } from "../../types/types";
 
 export const SongsContext = createContext<SongContextValue | null>(null);
 
