@@ -5,6 +5,7 @@ import { CtaButton } from '../../../../../UI/buttons/CtaButton';
 import { type SavedPlaylist } from '../../../../../../types/types';
 import { InputMessagesToUser } from '../../../../../UI/messages/messages';
 import { Input } from '../../../../../UI/input/Input';
+import { useSongs } from '../../../../../../store/songs/songsContext';
 
 function CurrentPlaylistItem ({
     songId, 
@@ -49,17 +50,26 @@ export function CurrentPlaylist ({
         addName: (name: string) => void,
     }
 ) {
+    const {state} = useSongs();
     const inputTitle = useRef<HTMLInputElement>(null);
     const listIsEmpty = list.songsIds.length === 0;
     const inputIsEmpty = list.name.trim() === '';
     
 
     function saveAPlaylist (list: CurrentPlaylistProps): SavedPlaylist {
-        const id = crypto.randomUUID();
-        return {
-            id: id,
-            name: list.name,
-            songsIds: list.songsIds
+        if (list.editingId !== null) {
+            return {
+                id: list.editingId,
+                name: list.name,
+                songsIds: list.songsIds
+            }
+        } else {
+            const id = crypto.randomUUID();
+            return {
+                id: id,
+                name: list.name,
+                songsIds: list.songsIds
+            }
         }
     }
 

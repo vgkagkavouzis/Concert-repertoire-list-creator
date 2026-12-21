@@ -6,7 +6,7 @@ function SavedPlaylistsRowComponent ({playlist}:
     {playlist: SavedPlaylist}) {
     const {dispatch} = useSongs()
     const {sideNavCurrentDisplay} = useSideNav();
-    function handleClick () {
+    function handleClickEdit () {
         sideNavCurrentDisplay('Library');
         dispatch({type: 'editPlaylist', 
                   payload: {editingId: playlist.id,
@@ -21,7 +21,7 @@ function SavedPlaylistsRowComponent ({playlist}:
             <td>
                 <div>
                     <button disabled>Add to Concert</button>
-                    <button onClick={handleClick}>Edit</button>
+                    <button onClick={handleClickEdit}>Edit</button>
                     <button disabled>Delete</button>
                 </div>
             </td>

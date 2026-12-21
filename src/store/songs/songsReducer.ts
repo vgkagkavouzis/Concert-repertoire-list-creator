@@ -43,25 +43,45 @@ export function songsReducer (state: SongsState, action: SongsAction): SongsStat
                 currentPlaylist: {...state.currentPlaylist, songsIds: state.currentPlaylist.songsIds.filter(id => id !== action.payload.id)}
             }
         case 'addToSavedPlaylists':
-            {   const trimmedCurrentName = action.payload.name.trim();
-                let formattedName: string;
-                const isAlreadyIn = state.savedPlaylists.some(list => list.name === trimmedCurrentName);
-                if (isAlreadyIn) {
-                    let i = 1;
-                    formattedName = trimmedCurrentName + ` (${i})`;
-                    while (state.savedPlaylists.some(list => list.name === formattedName)) {
-                        i++;
-                        formattedName = trimmedCurrentName + ` (${i})`;
+            {   
+                const idExists = state.savedPlaylists.some(list => list.id === action.payload.id)
+                
+                if (idExists) {
+                    const stateWithIdRemoved = {
+                        ...state, savedPlaylists: state.savedPlaylists.filter(list => 
+                            list.id !== action.payload.id)
+                    }
+                    return {
+                        ...stateWithIdRemoved, 
+                        currentPlaylist: songsInitialState.currentPlaylist,
+                        savedPlaylists: [...stateWithIdRemoved.savedPlaylists, 
+                            {id: action.payload.id, 
+                             name: action.payload.name,
+                             songsIds: action.payload.songsIds
+                            }]
                     }
                 } else {
-                    formattedName = trimmedCurrentName;
-                }
 
-            return {
-                ...state, 
-                currentPlaylist: songsInitialState.currentPlaylist,
-                savedPlaylists: [...state.savedPlaylists, {id: action.payload.id, name: formattedName, songsIds: action.payload.songsIds}]
-            }}   
+                    const trimmedCurrentName = action.payload.name.trim();
+                    let formattedName: string;
+                    const NameExists = state.savedPlaylists.some(list => list.name === trimmedCurrentName);
+                    if (NameExists) {
+                        let i = 1;
+                        formattedName = trimmedCurrentName + ` (${i})`;
+                        while (state.savedPlaylists.some(list => list.name === formattedName)) {
+                            i++;
+                            formattedName = trimmedCurrentName + ` (${i})`;
+                        }
+                    } else {
+                        formattedName = trimmedCurrentName;
+                    }
+                    
+                    return {
+                        ...state, 
+                        currentPlaylist: songsInitialState.currentPlaylist,
+                        savedPlaylists: [...state.savedPlaylists, {id: action.payload.id, name: formattedName, songsIds: action.payload.songsIds}]
+                    }}   
+            }
         case 'editPlaylist':
             return  {...state,
                 currentPlaylist: {
