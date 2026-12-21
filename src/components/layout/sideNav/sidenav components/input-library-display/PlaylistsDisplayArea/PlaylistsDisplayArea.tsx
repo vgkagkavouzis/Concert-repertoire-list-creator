@@ -1,8 +1,19 @@
 import { useSongs } from "../../../../../../store/songs/songsContext";
 import type { SavedPlaylist } from "../../../../../../types/types";
+import { useSideNav } from "../../../../../../store/sideNav/sideNavContext";
 
 function SavedPlaylistsRowComponent ({playlist}: 
     {playlist: SavedPlaylist}) {
+    const {dispatch} = useSongs()
+    const {sideNavCurrentDisplay} = useSideNav();
+    function handleClick () {
+        sideNavCurrentDisplay('Library');
+        dispatch({type: 'editPlaylist', 
+                  payload: {editingId: playlist.id,
+                            name: playlist.name,
+                            songsIds: playlist.songsIds
+                  }})
+    }
     return (
         <tr>
             <td>{playlist.name}</td>
@@ -10,7 +21,7 @@ function SavedPlaylistsRowComponent ({playlist}:
             <td>
                 <div>
                     <button disabled>Add to Concert</button>
-                    <button disabled>Edit</button>
+                    <button onClick={handleClick}>Edit</button>
                     <button disabled>Delete</button>
                 </div>
             </td>

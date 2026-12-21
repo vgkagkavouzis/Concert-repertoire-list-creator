@@ -3,6 +3,7 @@ import type { SongsState, SongsAction } from "../../types/types";
 export const songsInitialState: SongsState = {
     library: [],
     currentPlaylist: {
+        editingId: null,
         name: 'My playlist',
         songsIds: []
     },
@@ -61,6 +62,16 @@ export function songsReducer (state: SongsState, action: SongsAction): SongsStat
                 currentPlaylist: songsInitialState.currentPlaylist,
                 savedPlaylists: [...state.savedPlaylists, {id: action.payload.id, name: formattedName, songsIds: action.payload.songsIds}]
             }}   
+        case 'editPlaylist':
+            return  {...state,
+                currentPlaylist: {
+                    editingId: action.payload.editingId,
+                    name: action.payload.name,
+                    songsIds: action.payload.songsIds
+                }
+                
+
+            }
         default:
             return state;
 }}

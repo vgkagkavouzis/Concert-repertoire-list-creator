@@ -30,6 +30,7 @@ export type SongsState = {
 }
 
 export type CurrentPlaylistProps = {
+    editingId: string |null;
     name: string;
     songsIds: string[];
 }
@@ -51,11 +52,17 @@ export type SongsAction =
     {type: 'addNameToCurrentPlaylist'; payload: string} |
     {type: 'removeFromPlaylist'; payload: string} |
     {type: 'deleteFromLibrary'; payload: Song} |
-    {type: 'addToSavedPlaylists'; payload: SavedPlaylist}
+    {type: 'addToSavedPlaylists'; payload: SavedPlaylist} |
+    {type: 'editPlaylist'; payload: CurrentPlaylistProps}
 
 export type SongContextValue = {
     state: SongsState;
     dispatch: React.ActionDispatch<[action: SongsAction]>;
+}
+
+export type SidenavContextValue = {
+    sideNavCurrentChoice: string; 
+    sideNavCurrentDisplay: (choice: string) => void;
 }
 
 //Playlists
@@ -64,4 +71,3 @@ export type SavedPlaylist = {
     name: string;
     songsIds: string[];    
 }
-

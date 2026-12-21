@@ -6,7 +6,6 @@ import { type SavedPlaylist } from '../../../../../../types/types';
 import { InputMessagesToUser } from '../../../../../UI/messages/messages';
 import { Input } from '../../../../../UI/input/Input';
 
-
 function CurrentPlaylistItem ({
     songId, 
     removeSong, 
@@ -41,13 +40,13 @@ export function CurrentPlaylist ({
         removeSong, 
         lib, 
         addPlaylistToSavedPlaylists,
-        addName
+        addName, 
     }: {
         list: CurrentPlaylistProps, 
         removeSong: (song: string) => void,
         lib: Song[],
         addPlaylistToSavedPlaylists: (currentList: SavedPlaylist) => void,
-        addName: (name: string) => void
+        addName: (name: string) => void,
     }
 ) {
     const inputTitle = useRef<HTMLInputElement>(null);
