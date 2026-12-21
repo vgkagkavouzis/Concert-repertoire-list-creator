@@ -2,7 +2,7 @@ import { useState} from 'react'
 import { SideNav } from './components/layout/sideNav/sideNav'
 import { sideNavOptions } from './types/const variables'
 import Styles from './App.module.css'
-import { SongsProvider } from './store/songsProvider'
+import { SongsProvider } from './store/songs/songsProvider'
 
 function App() {
 
