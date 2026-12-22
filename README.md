@@ -4,6 +4,10 @@ A React + TypeScript app for bands: keep a library of the songs you play, build 
 
 > **Status:** work in progress. You can keep a song library, build playlists from it and save several of them, with state managed by `useReducer` and shared through `useContext`, so it survives switching sections. Next step: editing and deleting saved playlists.
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> main
 ## Screenshot
 
 Here's what the app looks like at the moment (MVP version):

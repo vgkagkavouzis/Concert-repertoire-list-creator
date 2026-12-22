@@ -35,7 +35,7 @@ function SavedPlaylistsRowComponent ({playlist}:
             <td>
                 <div className={Styles['buttons-container']}>
                     <div>
-                        <CtaButton className={Styles['add-btn']}>Add to 
+                        <CtaButton disabled className={Styles['add-btn']}>Add to 
                             <img src="./public/images/chevron-down-solid-white.svg" alt="open concert button" />
                         </CtaButton>
                         <ul></ul>
