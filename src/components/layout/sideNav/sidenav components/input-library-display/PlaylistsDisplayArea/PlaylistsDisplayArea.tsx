@@ -36,15 +36,15 @@ function SavedPlaylistsRowComponent ({playlist}:
                 <div className={Styles['buttons-container']}>
                     <div>
                         <CtaButton disabled className={Styles['add-btn']}>Add to 
-                            <img src="./public/images/chevron-down-solid-white.svg" alt="open concert button" />
+                            <img src="/images/chevron-down-solid-white.svg" alt="open concert button" />
                         </CtaButton>
                         <ul></ul>
                     </div>
                     <button  id={Styles['edit-btn']} onClick={handleClickEdit}>
-                        <img src="./public/images/pen-to-square-regular.svg" alt="edit playlist button" />
+                        <img src="/images/pen-to-square-regular.svg" alt="edit playlist button" />
                     </button>
                     <button id={Styles['delete-btn']} onClick={handleClickDelete}>
-                        <img src="./public/images/delete.svg" alt="delete playlist button" />
+                        <img src="/images/delete.svg" alt="delete playlist button" />
                     </button>
                 </div>
             </td>
