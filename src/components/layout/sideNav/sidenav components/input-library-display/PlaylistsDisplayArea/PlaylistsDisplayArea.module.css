@@ -1,0 +1,53 @@
+.table-container-new-class {
+    width: fit-content;
+    min-width: var(--left-column-width); 
+}
+.header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    width: 1rem;
+    height: 4rem;
+    width: 100%;
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: fit-content;
+    gap: .6rem;
+
+    & .add-btn {
+        display: flex;
+        justify-content: column;
+        align-items: center;
+        white-space: nowrap;
+        width: 6rem;
+        gap: 1rem;
+
+        & img {
+            width: .8rem;
+            height: .8rem;
+        }
+    }  
+    
+    & #edit-btn img, #delete-btn img{
+        width: .8rem;
+        height: .8rem; 
+    }
+
+    & #edit-btn, #delete-btn  {
+        padding: 0.1rem 0.1rem 0rem 0.1rem;
+        border-color: transparent;
+        border-radius: var(--border-radius-main);
+        background-color: var(--background-color-main-white);
+
+        &:focus-visible {
+        outline: var(--accessibility-dark-outline);
+        }
+
+    }
+}
+

@@ -4,7 +4,6 @@ A React + TypeScript app for bands: keep a library of the songs you play, build 
 
 > **Status:** work in progress. You can keep a song library, build playlists from it and save several of them, with state managed by `useReducer` and shared through `useContext`, so it survives switching sections. Next step: editing and deleting saved playlists.
 
-
 ## Screenshot
 
 Here's what the app looks like at the moment (MVP version):
@@ -68,7 +67,7 @@ Library ──► Playlists ──► Concerts
 ## What this project practises
 
 - **Controlled inputs:** one form-state object updated by `handleChange(field, value)`, using computed keys and functional updates.
-- **`useReducer`:** all library and playlist updates live in one pure reducer (`src/store/songsReducer.ts`). Components describe *what happened* with `dispatch({ type, payload })`.
+- **`useReducer`:** all library and playlist updates live in one pure reducer (`src/store/songs/songsReducer.ts`). Components describe *what happened* with `dispatch({ type, payload })`.
 - **Discriminated unions:** a typed `SongsAction` union, so TypeScript checks every action name and payload and narrows the payload in each `case`.
 - **`useContext` + Provider:** `SongsProvider` owns the reducer above all sections, and a custom hook (`useSongs`) gives components typed access to it.
 - **Reusable components:** the Library section reads the context, and the tables get data and callbacks through props, so they can be reused elsewhere. The add-song form and the playlist name share one `Input` component (label, input and error message).
@@ -121,7 +120,7 @@ npm run dev
     ├── types/
     │   ├── types.ts               # Shared TypeScript types (Song, SongsState, SongsAction…)
     │   └── const variables.tsx    # Sidebar sections → what each one shows
-    ├── store/
+    ├── store/songs/
     │   ├── songsReducer.ts        # Reducer + initial state for library and playlist
     │   ├── songsContext.ts        # Context + useSongs hook
     │   └── songsProvider.tsx      # Provider: owns the state, shares it with the app

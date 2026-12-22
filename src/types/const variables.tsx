@@ -1,9 +1,7 @@
-import type { SideNavOptions} from "./types"
-import { InputLibraryDisplay } from "../components/layout/sideNav/sidenav components/input-library-display/InputLibraryDisplay"
-import { PlaylistsDisplayArea } from "../components/layout/sideNav/sidenav components/input-library-display/PlaylistsDisplayArea/PlaylistsDisplayArea"
-import Styles from '../App.module.css'
-
-
+import Styles from '../App.module.css';
+import type { SideNavOptions } from './types';
+import { InputLibraryDisplay } from '../components/layout/sideNav/sidenav components/input-library-display/InputLibraryDisplay';
+import { PlaylistsDisplayArea } from '../components/layout/sideNav/sidenav components/input-library-display/PlaylistsDisplayArea/PlaylistsDisplayArea';
 
 //Under Construction
 
@@ -12,8 +10,6 @@ export const underConstruction = <div className={Styles['under-construction']}>
                                    <span>This section isn't ready yet..</span> 
                                 </div>
                                 
-//Side nav
-
 export const sideNavOptions: SideNavOptions = [
     {Library: <InputLibraryDisplay/>}, 
     {Playlists: <PlaylistsDisplayArea/>}, 
@@ -21,3 +17,6 @@ export const sideNavOptions: SideNavOptions = [
     {Calendar: underConstruction}, 
     {Notes: underConstruction}, 
     {Account: underConstruction}]
+
+
+

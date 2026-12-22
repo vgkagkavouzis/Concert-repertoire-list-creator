@@ -1,10 +1,11 @@
-import Styles from './sideNav.module.css'
-import Image from '/images/logo-03-bar-play.svg'
-import { sideNavOptions} from '../../../types/const variables'
+import Styles from './sideNav.module.css';
+import Image from '/images/logo-03-bar-play.svg';
+import { useSideNav } from '../../../store/sideNav/sideNavContext';
+import { sideNavOptions } from '../../../types/const variables';
 
 
-
-export function SideNav ({clickFunction}: {clickFunction(choice: string): void}) {
+export function SideNav () {
+    const {sideNavCurrentDisplay: clickFunction} = useSideNav();
     return(
         <nav>
             <div className={Styles.header}>

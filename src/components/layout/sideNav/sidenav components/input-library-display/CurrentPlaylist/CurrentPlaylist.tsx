@@ -5,6 +5,9 @@ import { CtaButton } from '../../../../../UI/buttons/CtaButton';
 import { type SavedPlaylist } from '../../../../../../types/types';
 import { InputMessagesToUser } from '../../../../../UI/messages/messages';
 import { Input } from '../../../../../UI/input/Input';
+import { Table } from '../../../../../UI/table/Table';
+import { TableContainer } from '../../../../../UI/table/TableContainer';
+
 
 
 function CurrentPlaylistItem ({
@@ -41,13 +44,13 @@ export function CurrentPlaylist ({
         removeSong, 
         lib, 
         addPlaylistToSavedPlaylists,
-        addName
+        addName, 
     }: {
         list: CurrentPlaylistProps, 
         removeSong: (song: string) => void,
         lib: Song[],
         addPlaylistToSavedPlaylists: (currentList: SavedPlaylist) => void,
-        addName: (name: string) => void
+        addName: (name: string) => void,
     }
 ) {
     const inputTitle = useRef<HTMLInputElement>(null);
@@ -56,11 +59,19 @@ export function CurrentPlaylist ({
     
 
     function saveAPlaylist (list: CurrentPlaylistProps): SavedPlaylist {
-        const id = crypto.randomUUID();
-        return {
-            id: id,
-            name: list.name,
-            songsIds: list.songsIds
+        if (list.editingId !== null) {
+            return {
+                id: list.editingId,
+                name: list.name,
+                songsIds: list.songsIds
+            }
+        } else {
+            const id = crypto.randomUUID();
+            return {
+                id: id,
+                name: list.name,
+                songsIds: list.songsIds
+            }
         }
     }
 
@@ -80,8 +91,7 @@ export function CurrentPlaylist ({
             />)
     }
 
-    return (
-        <div className={Styles['table-container']}>
+    const tableHeader = 
             <div className={Styles['table-header']}>
                 <div className={Styles['table-title']}>
                     <div className={Styles['table-title-input-penButton']}>
@@ -114,21 +124,19 @@ export function CurrentPlaylist ({
                             }>Save
                 </CtaButton>
             </div>
+
+    const content = 
             <div className={Styles['table-and-button-container']}>
-                <table>
-                    <thead>
-                        <tr>
-                            <td>Song Name</td>
-                            <td>Key Signature</td>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {mainTable}
-                    </tbody>
-                </table>
+                <Table headings={['Song Name', 'Key Signature']}>
+                    {mainTable}
+                </Table>
                 <div className={Styles['buttons-visual-container']}></div>
             </div>
-        </div>
+
+    return (
+        <TableContainer header={tableHeader}
+                        content={content}>
+        </TableContainer>
 
     )
 }

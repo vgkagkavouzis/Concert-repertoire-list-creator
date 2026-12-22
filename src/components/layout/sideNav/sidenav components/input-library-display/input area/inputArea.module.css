@@ -8,7 +8,7 @@
     background-color: var(--background-color-main-white);
     padding: 2rem 1rem 1rem 1rem;
     border-radius: var(--border-radius-larger-sections);
-    margin: 1rem 0;
+    margin: 1rem 0.5rem;
     box-shadow: var(--box-shadow);
 
     & button.add-input-btn {
