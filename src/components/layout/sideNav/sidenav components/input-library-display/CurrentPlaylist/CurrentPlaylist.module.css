@@ -45,19 +45,6 @@
     }
 }
 
-/* .table-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 10rem;
-    width: var(--left-column-width);
-    background-color: var(--background-color-main-white);
-    padding: 1.3rem 1rem 1rem 1rem;
-    border-radius: var(--border-radius-larger-sections);
-    margin: 1rem;
-    box-shadow: var(--box-shadow);
-} */
-
 .table-and-button-container {
     display: flex;
     flex-direction: row;
@@ -100,49 +87,5 @@
         left: 9.7rem;
     }
 } 
-
-/* Table */
-
-/* table{
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
-thead td{
-  font-weight: 500;
-  background-color: var(--title-color-fill);
-  border-top: 1px solid var(--border-color-main);
-}
-
-/* these rules go bellow the thead */
-/* table thead tr:first-child td:first-child {
-  border-top-left-radius: var(--border-radius-larger-sections);
-  
-} */ 
-
-
-table thead tr:first-child td:last-child {
-  border-top-right-radius: var(--border-radius-larger-sections);
-}
-
-td {
-  font-size: normal;
-  font-weight: 200;
-  padding: .6rem;
-  border-right: 1px solid var(--border-color-main);
-  border-bottom: 1px solid var(--border-color-main);
-}
-
-tr td:first-child {
-  border-left: 1px solid var(--border-color-main);
-  max-width: auto;;
-}
-
-/* for the buttons */
-tr td:last-child {
-    position: relative;
-    max-width: 3rem;
-}
 
 

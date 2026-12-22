@@ -7,6 +7,6 @@
     background-color: var(--background-color-main-white);
     padding: 1.3rem 1rem 1rem 1rem;
     border-radius: var(--border-radius-larger-sections);
-    margin: 1rem;
+    margin: 1rem 0.5rem;
     box-shadow: var(--box-shadow);
 }

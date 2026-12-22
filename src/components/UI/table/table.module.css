@@ -1,32 +1,35 @@
 .table-rules {
     width: 100%;
-    border-collapse: separate;
+    border-collapse: collapse;
     border-spacing: 0;
 
-    & thead td{
+    & thead th{
     font-weight: 500;
+    padding: .6rem;
     background-color: var(--title-color-fill);
     border-top: 1px solid var(--border-color-main);
     }
 
     /* these rules go bellow the thead */
-    & thead tr:first-child td:first-child {
+    & thead tr:first-child th:first-child {
         border-top-left-radius: var(--border-radius-larger-sections);
-    
+        border-left: 1px solid var(--border-color-main);
+
     }
 
 
-    & thead tr:first-child td:last-child {
+    & thead tr:first-child th:last-child {
         border-top-right-radius: var(--border-radius-larger-sections);
+        border-right: 1px solid var(--border-color-main);
         max-width: 3rem;
+
     }
 
     & td {
         font-size: normal;
         font-weight: 200;
         padding: .6rem;
-        border-right: 1px solid var(--border-color-main);
-        border-bottom: 1px solid var(--border-color-main);
+        border-top: 1px solid var(--border-color-main);
     }
 
     & tr td:first-child {
@@ -37,6 +40,6 @@
     /* for the buttons */
     & tr td:last-child {
         position: relative;
-        max-width: 3rem;
+        max-width: fit-content;
     }
 }

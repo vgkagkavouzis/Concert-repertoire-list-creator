@@ -3,7 +3,8 @@ import type { SavedPlaylist } from "../../../../../../types/types";
 import { useSideNav } from "../../../../../../store/sideNav/sideNavContext";
 import { Table } from "../../../../../UI/table/Table";
 import { TableContainer } from "../../../../../UI/table/TableContainer";
-
+import Styles from './PlaylistsDisplayArea.module.css'
+import { CtaButton } from "../../../../../UI/buttons/CtaButton";
 
 
 function SavedPlaylistsRowComponent ({playlist}: 
@@ -32,10 +33,19 @@ function SavedPlaylistsRowComponent ({playlist}:
             <td>{playlist.name}</td>
             <td>{playlist.songsIds.length}</td>
             <td>
-                <div>
-                    <button disabled>Add to Concert</button>
-                    <button onClick={handleClickEdit}>Edit</button>
-                    <button onClick={handleClickDelete}>Delete</button>
+                <div className={Styles['buttons-container']}>
+                    <div>
+                        <CtaButton className={Styles['add-btn']}>Add to 
+                            <img src="./public/images/chevron-down-solid-white.svg" alt="open concert button" />
+                        </CtaButton>
+                        <ul></ul>
+                    </div>
+                    <button  id={Styles['edit-btn']} onClick={handleClickEdit}>
+                        <img src="./public/images/pen-to-square-regular.svg" alt="edit playlist button" />
+                    </button>
+                    <button id={Styles['delete-btn']} onClick={handleClickDelete}>
+                        <img src="./public/images/delete.svg" alt="delete playlist button" />
+                    </button>
                 </div>
             </td>
         </tr>
@@ -61,7 +71,7 @@ export function PlaylistsDisplayArea () {
                 )
     }
 
-    const header = <h3>Saved Playlists</h3>
+    const header = <h3 className={Styles['header']}>Saved Playlists</h3>
 
     const content = 
             <Table headings={["Name", "Songs", "Actions"]}>
@@ -70,7 +80,8 @@ export function PlaylistsDisplayArea () {
 
     return (
         <TableContainer header={header}
-                        content={content}>
+                        content={content}
+                        className={Styles['table-container-new-class']}>
         </TableContainer>
     )
 }
