@@ -6,6 +6,7 @@ import { type SavedPlaylist } from '../../../../../../types/types';
 import { InputMessagesToUser } from '../../../../../UI/messages/messages';
 import { Input } from '../../../../../UI/input/Input';
 import { Table } from '../../../../../UI/table/Table';
+import { TableContainer } from '../../../../../UI/table/TableContainer';
 
 
 
@@ -90,8 +91,7 @@ export function CurrentPlaylist ({
             />)
     }
 
-    return (
-        <div className={Styles['table-container']}>
+    const tableHeader = 
             <div className={Styles['table-header']}>
                 <div className={Styles['table-title']}>
                     <div className={Styles['table-title-input-penButton']}>
@@ -124,13 +124,19 @@ export function CurrentPlaylist ({
                             }>Save
                 </CtaButton>
             </div>
+
+    const content = 
             <div className={Styles['table-and-button-container']}>
                 <Table headings={['Song Name', 'Key Signature']}>
                     {mainTable}
                 </Table>
                 <div className={Styles['buttons-visual-container']}></div>
             </div>
-        </div>
+
+    return (
+        <TableContainer header={tableHeader}
+                        content={content}>
+        </TableContainer>
 
     )
 }

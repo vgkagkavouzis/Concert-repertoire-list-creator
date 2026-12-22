@@ -2,6 +2,7 @@ import { useSongs } from "../../../../../../store/songs/songsContext";
 import type { SavedPlaylist } from "../../../../../../types/types";
 import { useSideNav } from "../../../../../../store/sideNav/sideNavContext";
 import { Table } from "../../../../../UI/table/Table";
+import { TableContainer } from "../../../../../UI/table/TableContainer";
 
 
 
@@ -60,12 +61,16 @@ export function PlaylistsDisplayArea () {
                 )
     }
 
-    return (
-        <section>
-            <h3>Saved Playlists</h3>
+    const header = <h3>Saved Playlists</h3>
+
+    const content = 
             <Table headings={["Name", "Songs", "Actions"]}>
                 {mainTable}
             </Table>
-        </section>
+
+    return (
+        <TableContainer header={header}
+                        content={content}>
+        </TableContainer>
     )
 }

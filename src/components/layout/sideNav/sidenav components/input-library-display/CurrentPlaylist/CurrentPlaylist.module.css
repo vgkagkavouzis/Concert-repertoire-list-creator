@@ -45,7 +45,7 @@
     }
 }
 
-.table-container {
+/* .table-container {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -56,7 +56,7 @@
     border-radius: var(--border-radius-larger-sections);
     margin: 1rem;
     box-shadow: var(--box-shadow);
-}
+} */
 
 .table-and-button-container {
     display: flex;
