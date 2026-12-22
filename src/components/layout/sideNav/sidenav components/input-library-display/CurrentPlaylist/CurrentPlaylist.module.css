@@ -103,7 +103,7 @@
 
 /* Table */
 
-table{
+/* table{
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
@@ -116,10 +116,10 @@ thead td{
 }
 
 /* these rules go bellow the thead */
-table thead tr:first-child td:first-child {
+/* table thead tr:first-child td:first-child {
   border-top-left-radius: var(--border-radius-larger-sections);
   
-}
+} */ 
 
 
 table thead tr:first-child td:last-child {

@@ -53,7 +53,8 @@ export type SongsAction =
     {type: 'removeFromPlaylist'; payload: string} |
     {type: 'deleteFromLibrary'; payload: Song} |
     {type: 'addToSavedPlaylists'; payload: SavedPlaylist} |
-    {type: 'editPlaylist'; payload: CurrentPlaylistProps}
+    {type: 'editPlaylist'; payload: CurrentPlaylistProps} |
+    {type: 'deletePlaylist'; payload: CurrentPlaylistProps}
 
 export type SongContextValue = {
     state: SongsState;

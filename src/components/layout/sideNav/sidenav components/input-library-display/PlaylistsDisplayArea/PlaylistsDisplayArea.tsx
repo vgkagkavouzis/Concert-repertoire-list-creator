@@ -1,11 +1,15 @@
 import { useSongs } from "../../../../../../store/songs/songsContext";
 import type { SavedPlaylist } from "../../../../../../types/types";
 import { useSideNav } from "../../../../../../store/sideNav/sideNavContext";
+import { Table } from "../../../../../UI/table/Table";
+
+
 
 function SavedPlaylistsRowComponent ({playlist}: 
     {playlist: SavedPlaylist}) {
     const {dispatch} = useSongs()
     const {sideNavCurrentDisplay} = useSideNav();
+
     function handleClickEdit () {
         sideNavCurrentDisplay('Library');
         dispatch({type: 'editPlaylist', 
@@ -14,6 +18,14 @@ function SavedPlaylistsRowComponent ({playlist}:
                             songsIds: playlist.songsIds
                   }})
     }
+
+    function handleClickDelete() {
+        dispatch({type: 'deletePlaylist', payload: {editingId: playlist.id,
+                                                    name: playlist.name,
+                                                    songsIds: playlist.songsIds
+        }})
+    }
+
     return (
         <tr>
             <td>{playlist.name}</td>
@@ -22,7 +34,7 @@ function SavedPlaylistsRowComponent ({playlist}:
                 <div>
                     <button disabled>Add to Concert</button>
                     <button onClick={handleClickEdit}>Edit</button>
-                    <button disabled>Delete</button>
+                    <button onClick={handleClickDelete}>Delete</button>
                 </div>
             </td>
         </tr>
@@ -51,18 +63,9 @@ export function PlaylistsDisplayArea () {
     return (
         <section>
             <h3>Saved Playlists</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th scope='col'>Name</th>         
-                        <th scope='col'>Songs</th>
-                        <th scope='col'>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {mainTable} 
-                </tbody>
-            </table>
+            <Table headings={["Name", "Songs", "Actions"]}>
+                {mainTable}
+            </Table>
         </section>
     )
 }

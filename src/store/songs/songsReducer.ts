@@ -82,6 +82,9 @@ export function songsReducer (state: SongsState, action: SongsAction): SongsStat
                         savedPlaylists: [...state.savedPlaylists, {id: action.payload.id, name: formattedName, songsIds: action.payload.songsIds}]
                     }}   
             }
+        
+        //PLAYLISTS area
+
         case 'editPlaylist':
             return  {...state,
                 currentPlaylist: {
@@ -89,8 +92,12 @@ export function songsReducer (state: SongsState, action: SongsAction): SongsStat
                     name: action.payload.name,
                     songsIds: action.payload.songsIds
                 }
-                
-
+            }
+        case 'deletePlaylist':
+            {
+                return {...state,
+                    savedPlaylists: state.savedPlaylists.filter(list => list.id !== action.payload.editingId)
+                }
             }
         default:
             return state;

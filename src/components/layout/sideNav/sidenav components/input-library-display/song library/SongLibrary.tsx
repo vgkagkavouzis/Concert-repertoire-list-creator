@@ -2,6 +2,7 @@ import type { Song, CurrentPlaylistProps } from "../../../../../../types/types";
 import Styles from './songLibrary.module.css';
 import type { ReactNode } from "react";
 import { LibraryRow } from "./LibraryRow";
+import { Table } from "../../../../../UI/table/Table";
 
 export function SongLibrary ({
         playlist, 
@@ -39,17 +40,9 @@ export function SongLibrary ({
                 <h3>Song Library</h3>
             </div>
             <div className={Styles['table-and-button-container']}>
-                <table>
-                    <thead>
-                        <tr>
-                            <td>Song Name</td>
-                            <td>Key Signature</td>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {mainTable}
-                    </tbody>
-                </table>
+                <Table headings={['Song Name', 'Key Signature']}>
+                    {mainTable}
+                </Table>
                 <div className={Styles['buttons-visual-container']}></div>
             </div>
         </div>

@@ -5,7 +5,9 @@ import { CtaButton } from '../../../../../UI/buttons/CtaButton';
 import { type SavedPlaylist } from '../../../../../../types/types';
 import { InputMessagesToUser } from '../../../../../UI/messages/messages';
 import { Input } from '../../../../../UI/input/Input';
-import { useSongs } from '../../../../../../store/songs/songsContext';
+import { Table } from '../../../../../UI/table/Table';
+
+
 
 function CurrentPlaylistItem ({
     songId, 
@@ -50,7 +52,6 @@ export function CurrentPlaylist ({
         addName: (name: string) => void,
     }
 ) {
-    const {state} = useSongs();
     const inputTitle = useRef<HTMLInputElement>(null);
     const listIsEmpty = list.songsIds.length === 0;
     const inputIsEmpty = list.name.trim() === '';
@@ -124,17 +125,9 @@ export function CurrentPlaylist ({
                 </CtaButton>
             </div>
             <div className={Styles['table-and-button-container']}>
-                <table>
-                    <thead>
-                        <tr>
-                            <td>Song Name</td>
-                            <td>Key Signature</td>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {mainTable}
-                    </tbody>
-                </table>
+                <Table headings={['Song Name', 'Key Signature']}>
+                    {mainTable}
+                </Table>
                 <div className={Styles['buttons-visual-container']}></div>
             </div>
         </div>
