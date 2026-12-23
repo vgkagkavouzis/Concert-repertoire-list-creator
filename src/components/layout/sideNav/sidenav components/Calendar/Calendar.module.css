@@ -1,0 +1,13 @@
+.calendar-container {
+    & .week-days {
+        display: grid;
+        grid-template-columns: repeat(7, 5rem);
+        grid-row-gap: 1rem;
+        margin-bottom: 1rem;
+    }
+    & .month-days {
+        display: grid;
+        grid-template-columns: repeat(7, 5rem);
+        grid-row-gap: 1rem;
+    }
+}

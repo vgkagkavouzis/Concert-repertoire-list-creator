@@ -72,3 +72,19 @@ export type SavedPlaylist = {
     name: string;
     songsIds: string[];    
 }
+
+//Calendar
+
+export type timeState = {
+    second: number;
+    minute: number;
+    hour: number;
+    day: number;
+    dayOfWeek: number;
+    month: number;
+    daysInMonth: number;
+    year: number;
+    inLeapYear: boolean;
+    yearMonth: string;
+    firstDayOfMonth: number;
+}
