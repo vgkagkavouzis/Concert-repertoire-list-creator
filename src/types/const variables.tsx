@@ -2,6 +2,8 @@ import Styles from '../App.module.css';
 import type { SideNavOptions } from './types';
 import { InputLibraryDisplay } from '../components/layout/sideNav/sidenav components/input-library-display/InputLibraryDisplay';
 import { PlaylistsDisplayArea } from '../components/layout/sideNav/sidenav components/input-library-display/PlaylistsDisplayArea/PlaylistsDisplayArea';
+import { Calendar } from '../components/layout/sideNav/sidenav components/Calendar/Calendar';
+
 
 //Under Construction
 
@@ -14,7 +16,7 @@ export const sideNavOptions: SideNavOptions = [
     {Library: <InputLibraryDisplay/>}, 
     {Playlists: <PlaylistsDisplayArea/>}, 
     {Concerts: underConstruction},
-    {Calendar: underConstruction}, 
+    {Calendar: <Calendar/>}, 
     {Notes: underConstruction}, 
     {Account: underConstruction}]
 
