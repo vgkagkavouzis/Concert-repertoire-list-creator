@@ -66,6 +66,12 @@ export type SidenavContextValue = {
     sideNavCurrentDisplay: (choice: string) => void;
 }
 
+//Table
+export type Column = {
+    name: string;
+    width?: string;
+}
+
 //Playlists
 export type SavedPlaylist = {
     id: string;

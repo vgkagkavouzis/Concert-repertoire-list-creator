@@ -74,7 +74,7 @@ export function PlaylistsDisplayArea () {
     const header = <h3 className={Styles['header']}>Saved Playlists</h3>
 
     const content = 
-            <Table headings={["Name", "Songs", "Actions"]}>
+            <Table columns={[{name: "Name"}, {name: "Songs"}, {name: "Actions", width: '10rem'}]}>
                 {mainTable}
             </Table>
 

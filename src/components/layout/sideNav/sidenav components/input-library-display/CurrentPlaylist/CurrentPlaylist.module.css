@@ -64,7 +64,6 @@
     align-items: center;
 
     & button {
-        position: absolute;
         width: 1.2rem;
         height: 1.1rem;
         background-color: var(--title-color-fill);
@@ -77,14 +76,6 @@
         width: 1rem;
         height: 1rem;
         background-color: var(--background-color-main-white);
-    }
-    & button:first-child {
-        top: .75rem;
-        left: 8.3rem;
-    }
-    & button:last-child {
-        top: .75rem;
-        left: 9.7rem;
     }
 } 
 

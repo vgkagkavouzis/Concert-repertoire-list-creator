@@ -1,14 +1,21 @@
 import type { ReactNode } from "react";
+import type { Column } from "../../../types/types";
 import Styles from './table.module.css'
 
-export function Table ({headings, children}: {headings: string[], children: ReactNode}) {
 
+
+export function Table ({children, columns}: {children: ReactNode, columns: Column[]}) {
+
+    
     return (
         <table className={Styles['table-rules']}>
+            <colgroup>
+                {columns.map((col) => {return <col key={col.name} style={{width: `${col.width ?? ''}`}}/>})}
+            </colgroup>
             <thead>
                 <tr>
-                    {headings.map(heading => 
-                        <th key={heading} scope="col">{heading}</th>)}
+                    {columns.map(col => 
+                        <th key={col.name} scope="col">{col.name}</th>)}
                 </tr>
             </thead>
             <tbody>

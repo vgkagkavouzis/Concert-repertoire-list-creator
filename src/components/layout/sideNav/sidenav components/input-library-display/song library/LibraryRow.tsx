@@ -27,7 +27,8 @@ export function LibraryRow ({
     return(
         <tr>
             <td>{song.title}</td>
-            <td>{song.keySignature}
+            <td>{song.keySignature}</td>
+            <td>
                 <div className={Styles['buttons-div']}>
                     <button onClick={() => addToCurrentPlaylist(song)} 
                             disabled={isIncludedInPlaylist}

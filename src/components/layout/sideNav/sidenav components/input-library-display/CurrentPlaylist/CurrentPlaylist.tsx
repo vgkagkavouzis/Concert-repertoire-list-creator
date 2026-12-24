@@ -27,8 +27,9 @@ function CurrentPlaylistItem ({
     return(
         <tr>
             <td>{currentSong.title}</td>
-            <td>{currentSong.keySignature}
-               <div className={Styles['buttons-div']}>
+            <td>{currentSong.keySignature}</td>
+            <td>
+                <div className={Styles['buttons-div']}>
                     <button onClick={() => removeSong(currentSong.id)}
                             aria-label={`Remove ${currentSong.title} from playlist`}>
                         <img src="images/delete.svg" alt="" />
@@ -78,7 +79,7 @@ export function CurrentPlaylist ({
     let mainTable: ReactNode;
     if(listIsEmpty) {
         mainTable = <tr> 
-                        <td id='list-is-empty-message' colSpan={2}>No songs added yet. Add one to save.</td> 
+                        <td id='list-is-empty-message' colSpan={3}>No songs added yet. Add one to save.</td> 
                     </tr>
     } else {
         mainTable = 
@@ -127,10 +128,9 @@ export function CurrentPlaylist ({
 
     const content = 
             <div className={Styles['table-and-button-container']}>
-                <Table headings={['Song Name', 'Key Signature']}>
+                <Table columns={[{name: 'Song Name'}, {name: 'Key Signature'}, {name: 'Actions'}]}>
                     {mainTable}
                 </Table>
-                <div className={Styles['buttons-visual-container']}></div>
             </div>
 
     return (

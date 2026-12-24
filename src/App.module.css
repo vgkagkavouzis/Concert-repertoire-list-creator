@@ -1,16 +1,9 @@
 .container {
-    /* position: relative; */
     display: flex;
     flex-direction: row;
     justify-content: flex-start;
     gap: 1rem;
 }
-
-/* main {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-} */
 
 .under-construction {
     position: relative;

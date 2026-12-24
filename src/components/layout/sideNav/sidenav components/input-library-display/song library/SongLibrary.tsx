@@ -21,7 +21,7 @@ export function SongLibrary ({
     
     if(library.length === 0) {
         mainTable = <tr> 
-                        <td colSpan={2}>No songs added yet</td> 
+                        <td colSpan={3}>No songs added yet</td> 
                     </tr>
     } else {
         mainTable =
@@ -42,10 +42,9 @@ export function SongLibrary ({
 
     const content = 
             <div className={Styles['table-and-button-container']}>
-                <Table headings={['Song Name', 'Key Signature']}>
+                <Table columns={[{name: 'Song Name'}, {name: 'Key Signature'}, {name: 'Actions'}]}>
                     {mainTable}
                 </Table>
-                <div className={Styles['buttons-visual-container']}></div>
             </div>
 
     return(
