@@ -40,19 +40,21 @@ function CurrentPlaylistItem ({
     )
 }
 
+export type CurrentPlaylistFunctionProps = {
+    list: CurrentPlaylistProps; 
+    removeSong: (song: string) => void;
+    lib: Song[];
+    addPlaylistToSavedPlaylists: (currentList: SavedPlaylist) => void;
+    addName: (name: string) => void;
+}
+
 export function CurrentPlaylist ({
         list, 
         removeSong, 
         lib, 
         addPlaylistToSavedPlaylists,
         addName, 
-    }: {
-        list: CurrentPlaylistProps, 
-        removeSong: (song: string) => void,
-        lib: Song[],
-        addPlaylistToSavedPlaylists: (currentList: SavedPlaylist) => void,
-        addName: (name: string) => void,
-    }
+    }: CurrentPlaylistFunctionProps
 ) {
     const inputTitle = useRef<HTMLInputElement>(null);
     const listIsEmpty = list.songsIds.length === 0;

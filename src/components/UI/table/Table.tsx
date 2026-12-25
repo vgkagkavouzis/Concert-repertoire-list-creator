@@ -3,8 +3,12 @@ import type { Column } from "../../../types/types";
 import Styles from './table.module.css'
 
 
+export type TableProps = {
+    children: ReactNode;
+    columns: Column[];
+}
 
-export function Table ({children, columns}: {children: ReactNode, columns: Column[]}) {
+export function Table ({children, columns}: TableProps) {
 
     
     return (

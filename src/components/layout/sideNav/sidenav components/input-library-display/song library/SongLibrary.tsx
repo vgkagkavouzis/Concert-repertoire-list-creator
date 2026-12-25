@@ -5,17 +5,21 @@ import { LibraryRow } from "./LibraryRow";
 import { Table } from "../../../../../UI/table/Table";
 import { TableContainer } from "../../../../../UI/table/TableContainer";
 
+
+export type SongLibraryProps = {
+    playlist: CurrentPlaylistProps;
+    library: Song[];
+    addToCurrentPlaylist: (song: Song) => void;
+    deleteFromLibrary: (song: Song) => void;
+}
+
 export function SongLibrary ({
         playlist, 
         library, 
         addToCurrentPlaylist,
         deleteFromLibrary
-    }: {
-        playlist: CurrentPlaylistProps,
-        library: Song[],
-        addToCurrentPlaylist: (song: Song) => void, 
-        deleteFromLibrary: (song: Song) => void
-    }) {
+    }: SongLibraryProps) 
+{
     
     let mainTable: ReactNode;
     

@@ -10,9 +10,12 @@ const emptyForm: FormValues = {title: '', keySignature: ''};
 
 
 
+export type InputAreaProps = {
+    onAddSong: (song: Song) => void; 
+    library: Song[];
+}
 
-
-export function InputArea ({onAddSong, library}: {onAddSong: (song: Song) => void, library: Song[]}) {
+export function InputArea ({onAddSong, library}: InputAreaProps) {
 
 const [mainInput, setMainInput] = useState<FormValues>(emptyForm);
 const [message, setMessage] = useState<{title: MessageData, keySignature: MessageData}>({title: InputMessagesToUser.emptyMessage, keySignature: InputMessagesToUser.emptyMessage})

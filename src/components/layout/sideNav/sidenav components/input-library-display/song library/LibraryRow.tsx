@@ -1,17 +1,17 @@
 import type { Song } from "../../../../../../types/types";
 import Styles from './songLibrary.module.css'
 
-
+export type LibraryRowProps = {
+    song: Song;
+    addToCurrentPlaylist: (song: Song) => void;
+    deleteFromLibrary: (song: Song) => void;
+    isIncludedInPlaylist: boolean;
+}
 export function LibraryRow ({
         song, 
         addToCurrentPlaylist, 
-        deleteFromLibrary, isIncludedInPlaylist
-    }: {
-        song: Song, 
-        addToCurrentPlaylist: (song: Song) => void, 
-        deleteFromLibrary: (song: Song) => void, 
-        isIncludedInPlaylist: boolean
-    }) {
+        deleteFromLibrary, isIncludedInPlaylist}: LibraryRowProps) 
+{
         
     function handleDelete () {
         const message = 'This song is already in a playlist, delete it anyway?';

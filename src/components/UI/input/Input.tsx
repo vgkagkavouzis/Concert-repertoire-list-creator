@@ -1,6 +1,15 @@
-import type { InputProps } from "../../../types/types";
+import type { ComponentProps } from "react";
+import type { MessageData } from "../../../types/types";
 import { InputMessageArea } from "../messages/InputMessageArea"
 import Styles from './input.module.css';
+
+
+export type InputProps = ComponentProps<'input'> & {
+    id: string;
+    labelText?: string;
+    message?: MessageData;
+    messageProps?: ComponentProps<'p'>;
+}
 
 export function Input ({id, labelText, message, value, type = 'text', messageProps, ...props}: InputProps) {
 
