@@ -1,6 +1,7 @@
-import { useState, type SubmitEvent } from "react";
+import { useState} from "react";
 import type { InputIdentifier, FormValues, MessageData, Song,} from "../../../../../../types/types";
 import Styles from './inputArea.module.css';
+import { Form } from "../../../../../UI/Form/Form";
 import { CtaButton } from "../../../../../UI/buttons/CtaButton";
 import { emptyMessages, InputMessagesToUser } from "../../../../../UI/messages/messages";
 import { Input } from "../../../../../UI/input/Input";
@@ -68,8 +69,7 @@ const [message, setMessage] = useState<{title: MessageData, keySignature: Messag
         return isOk;
     }
 
-    function handleFormSubmit(e: SubmitEvent<HTMLFormElement>) {
-        e.preventDefault();
+    function handleFormSubmit() {
         const isOk = isOkForInput(mainInput);
         if (isOk) {
             const id = crypto.randomUUID();
@@ -81,7 +81,7 @@ const [message, setMessage] = useState<{title: MessageData, keySignature: Messag
 
     return (
         <div>
-            <form onSubmit={handleFormSubmit} className={Styles['inputs-container-form']}>
+            <Form onSave={handleFormSubmit} className={Styles['inputs-container-form']}>
                 <Input  id='titleInput' 
                         labelText='Title' 
                         value={mainInput.title}
@@ -93,7 +93,7 @@ const [message, setMessage] = useState<{title: MessageData, keySignature: Messag
                         message={message.keySignature}        
                         onChange={(e) => {handleChange ('keySignature', e.target.value);}}/>
                 <CtaButton type='submit' className={Styles['add-input-btn']}>Add</CtaButton>
-            </form>
+            </Form>
         </div>
     )
 }

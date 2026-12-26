@@ -1,14 +1,8 @@
 import type { ReactNode} from "react";
-import type { ComponentProps } from "react";
 
 export type InputIdentifier = 'title' | 'keySignature' ;
 
-export type InputProps = ComponentProps<'input'> & {
-    id: string;
-    labelText?: string;
-    message?: MessageData;
-    messageProps?: ComponentProps<'p'>;
-}
+
 
 
 export type MessageData = {text: string, specialClass: string};

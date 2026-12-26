@@ -4,23 +4,22 @@ import { InputMessageArea } from "../messages/InputMessageArea"
 import Styles from './input.module.css';
 
 
-export type InputProps = ComponentProps<'input'> & {
+export type InputProps =  {
     id: string;
     labelText?: string;
     message?: MessageData;
     messageProps?: ComponentProps<'p'>;
-}
+} & ComponentProps<'input'>
 
-export function Input ({id, labelText, message, value, type = 'text', messageProps, ...props}: InputProps) {
 
+export function Input (props: InputProps) {
+    const { id, labelText, message, messageProps, type = 'text', ...rest} = props;
     return(
         <div className={Styles['parent-label-input-container']}>
             <label htmlFor={id}>{labelText}</label>
             <input id={id} 
-                   value={value} 
-                   type={type} 
                    className={Styles[message?.specialClass ?? '']}
-                   {...props}/>
+                   {...rest}/>
             <InputMessageArea msg={message} {...messageProps}/>
         </div>
     )
