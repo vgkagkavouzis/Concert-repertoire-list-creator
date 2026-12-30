@@ -1,18 +1,20 @@
 import type { timeState } from "../../../../../types/types";
 
+const now = Temporal.Now.plainTimeISO();
+const today = Temporal.Now.plainDateISO();
 
 export const time: timeState = {
-    second: Temporal.Now.plainTimeISO().second,
-    minute: Temporal.Now.plainTimeISO().minute, 
-    hour: Temporal.Now.plainTimeISO().hour,
-    day: Temporal.Now.plainDateISO().day,
-    dayOfWeek: Temporal.Now.plainDateISO().dayOfWeek,
-    month: Temporal.Now.plainDateISO().month,
-    daysInMonth: Temporal.Now.plainDateISO().daysInMonth,
-    year: Temporal.Now.plainDateISO().year,
-    inLeapYear: Temporal.Now.plainDateISO().inLeapYear,
-    yearMonth: Temporal.Now.plainDateISO().toPlainYearMonth().toString(),
-    firstDayOfMonth: Temporal.Now.plainDateISO().with({ day: 1 }).dayOfWeek
+    second: now.second,
+    minute: now.minute, 
+    hour: now.hour,
+    day: today.day,
+    dayOfWeek: today.dayOfWeek,
+    month: today.month,
+    daysInMonth: today.daysInMonth,
+    year: today.year,
+    inLeapYear: today.inLeapYear,
+    yearMonth: today.toPlainYearMonth().toString(),
+    firstDayOfMonth: today.with({ day: 1 }).dayOfWeek
 }
 
 export function month(days: number): number[] {
@@ -24,11 +26,11 @@ export const currentMonth = month(time.daysInMonth);
 
 export const weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']; 
 
-export function formattedMonthArray () {
+export function formattedMonthArray (month: number[]) {
     const gap = time.firstDayOfMonth - 1;
-    const newMonth = []
+    const emptyCells = []
     for (let i = 1; i <= gap; i++) {
-        newMonth.push(null);
+        emptyCells.push(null);
     }
-    return [...newMonth, ...currentMonth]
+    return [...emptyCells, ...month]
 }

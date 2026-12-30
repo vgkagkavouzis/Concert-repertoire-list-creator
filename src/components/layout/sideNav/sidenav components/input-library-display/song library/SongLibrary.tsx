@@ -1,4 +1,4 @@
-import type { Song, CurrentPlaylistProps } from "../../../../../../types/types";
+import type { Song } from "../../../../../../types/types";
 import Styles from './songLibrary.module.css';
 import type { ReactNode } from "react";
 import { LibraryRow } from "./LibraryRow";
@@ -7,14 +7,14 @@ import { TableContainer } from "../../../../../UI/table/TableContainer";
 
 
 export type SongLibraryProps = {
-    playlist: CurrentPlaylistProps;
+    playlistIds: string[];
     library: Song[];
     addToCurrentPlaylist: (song: Song) => void;
     deleteFromLibrary: (song: Song) => void;
 }
 
 export function SongLibrary ({
-        playlist, 
+        playlistIds, 
         library, 
         addToCurrentPlaylist,
         deleteFromLibrary
@@ -32,7 +32,7 @@ export function SongLibrary ({
         library.map(item => 
 
             <LibraryRow key={item.id} 
-                isIncludedInPlaylist={playlist.songsIds.some(id => id === item.id)}
+                isIncludedInPlaylist={playlistIds.some(id => id === item.id)}
                 song={item} 
                 addToCurrentPlaylist={addToCurrentPlaylist} 
                 deleteFromLibrary={deleteFromLibrary}/>

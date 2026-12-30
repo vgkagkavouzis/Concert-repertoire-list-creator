@@ -1,9 +1,16 @@
 import Styles from './Calendar.module.css'
-import {weekDays, formattedMonthArray } from './timeCalculations';
-
+import {time, month, weekDays, formattedMonthArray } from './timeCalculations';
+import { useState } from 'react';
 
 
 export function Calendar() {
+
+    const [currentMonth, setCurrentMonth] = useState<(number | null)[]>([])
+
+        const monthRawFormat = month(time.daysInMonth);
+        const formattedMonth = formattedMonthArray(monthRawFormat);
+        setCurrentMonth(formattedMonth);
+    
 
     return (
         <section className={Styles['calendar-container']}>
@@ -25,7 +32,7 @@ export function Calendar() {
                 {weekDays.map(day => <div key={day}>{day}</div>)}
             </div>
             <div className={Styles['month-days']}>
-                {formattedMonthArray().map((n, i) => <div key={i}>{n}</div>)}
+                {currentMonth.map((n, i) => <div key={i}>{n}</div>)}
             </div>
         </section>
     )

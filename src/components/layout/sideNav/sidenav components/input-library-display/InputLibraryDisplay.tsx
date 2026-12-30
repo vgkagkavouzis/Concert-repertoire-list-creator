@@ -14,7 +14,7 @@ export function InputLibraryDisplay () {
                 <InputArea onAddSong={(songForAdd) => dispatch({type: 'addSong', payload: songForAdd})}
                            library={state.library}/>
                 <SongLibrary 
-                    playlist={state.currentPlaylist}
+                    playlistIds={state.currentPlaylist.songsIds}
                     library={state.library} 
                     addToCurrentPlaylist={(song) => dispatch({type: 'addToCurrentPlaylist', payload: song})} 
                     deleteFromLibrary={(song) => dispatch({type: 'deleteFromLibrary', payload: song})}/>

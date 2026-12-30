@@ -8,16 +8,17 @@ import { Input } from '../../../../../UI/input/Input';
 import { Table } from '../../../../../UI/table/Table';
 import { TableContainer } from '../../../../../UI/table/TableContainer';
 
-
+export type CurrentPlaylistItemProps = {
+    songId: string, 
+    removeSong: (song: string) => void, 
+    library: Song[]
+}
 
 function CurrentPlaylistItem ({
     songId, 
     removeSong, 
     library,
-}: {songId: string, 
-    removeSong: (song: string) => void, 
-    library: Song[],
-}){
+}:CurrentPlaylistItemProps){
     const currentSong = library.find(song => song.id === songId);
 
     if (!currentSong) {
